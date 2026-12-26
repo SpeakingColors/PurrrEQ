@@ -1,7 +1,6 @@
 # Roadmap
 
-1. Mockup: iterate on look and sound until approved.
-2. C++ engine with the same tests, plugin window from the mockup, installers.
+Done: mockup, engine, plugin window, installers for Linux, Windows and macOS.
 
 Open:
 - Linear phase and natural phase modes.
