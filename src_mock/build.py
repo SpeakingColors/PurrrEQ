@@ -9,8 +9,8 @@ hd=cut('  <div class="hd n"','  <div class="cheek l"');pr=cut('     <button clas
 logo=open(os.path.join(h,'../packaging/icon/purrreq.svg')).read().replace('width="512" height="512"','width="40" height="40" aria-label="cat head"')
 body=rd('body.html').replace('@@HANDLES@@',hd).replace('@@LOGO@@',logo).replace('@@PRESETS@@',pr)
 gen=rd('loops.js');wood=cut('const WALNUT_L','function buildChoices');tips=cut('/* ---------- tooltips',"$('#pname').onchange");pj=cut('const allKeys','$(\'#pexp\')').replace('Factory presets cannot','Factory presets cannot')
-win=cut('/* ---------- window size','/* ---------- start').replace('DH=696','DH=700')
+win=cut('/* ---------- window size','/* ---------- start').replace('DH=696','DH=730').replace('DW=1300','DW=1450')
 js=rd('ui.js')
 for k,v in dict(GEN=gen,WOOD=wood,TIPS=tips,PRESETJS=pj,WINDOW=win).items(): js=js.replace('@@'+k+'@@',v)
-out='<!DOCTYPE html>\n<html lang="en" data-look="b"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>PurrrEQ mockup</title>\n'+css+'</head>\n<body>\n'+body+'<script>\n'+rd('engine.js')+'</script>\n<script>\n'+js+'</script>\n</body></html>\n'
+out='<!DOCTYPE html>\n<html lang="en" data-look="b"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>PurrrEQ mockup</title>\n'+css+'</head>\n<body>\n'+body+'<script>\n'+rd('linear.js')+rd('engine.js')+'</script>\n<script>\n'+js+'</script>\n</body></html>\n'
 os.makedirs(os.path.join(h,'../docs/mockup'),exist_ok=True);open(os.path.join(h,'../docs/mockup/index.html'),'w').write(out);print(len(out))
