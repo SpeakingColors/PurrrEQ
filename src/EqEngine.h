@@ -58,8 +58,8 @@ inline double anti(int k, double x) { auto lc = [](double v) { const double a = 
 /** What the window shows: written by the audio thread, read by the window. */
 struct Live
 {
-    std::array<std::atomic<float>, kBands> dg {}, lv {}; std::atomic<float> makeup { 0 }; static constexpr int n = 16384; std::vector<std::atomic<float>> in { std::vector<std::atomic<float>>((size_t) n * 2) }, out { std::vector<std::atomic<float>>((size_t) n * 2) }; std::atomic<unsigned> at { 0 };
-    void put(std::vector<std::atomic<float>>& to, unsigned a, float l, float r) { a &= (unsigned) n - 1; to[a * 2].store(l, std::memory_order_relaxed); to[a * 2 + 1].store(r, std::memory_order_relaxed); }
+    std::array<std::atomic<float>, kBands> dg {}, lv {}; std::atomic<float> makeup { 0 }; static constexpr int n = 16384; using Ring = std::vector<std::atomic<float>>; Ring in = Ring((size_t) n * 2); Ring out = Ring((size_t) n * 2); std::atomic<unsigned> at { 0 };
+    void put(Ring& to, unsigned a, float l, float r) { a &= (unsigned) n - 1; to[a * 2].store(l, std::memory_order_relaxed); to[a * 2 + 1].store(r, std::memory_order_relaxed); }
 };
 
 class Engine

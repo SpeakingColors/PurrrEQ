@@ -66,7 +66,7 @@ bool EqBody::keyPressed(const juce::KeyPress& k)
 void EqBody::paint(Graphics& g)
 {
     kit::Shell::paint(g); const auto& L = ui.L(); const bool has = sel >= 0; card(g, { 38, 462, 1104, 40 }, L); g.setColour(Colour(hue::sky)); g.setFont(kit::fSemi(14, 0)); g.drawText("Bands", 49, 473, 36, 17, Just::centredLeft, false);
-    struct C { int x, w; const char* t; }; for (auto& c : { C { 38, 226, "Shape" }, { 272, 224, "Band" }, { 504, 292, "Dynamics" }, { 804, 170, "Saturation" }, { 982, 160, "Output" } }) { card(g, { (float) c.x, 510, (float) c.w, 182 }, L); g.setColour(L.ttl.withMultipliedAlpha(has || c.x > 900 ? 1.f : .35f)); g.setFont(kit::fBold(16, 0)); g.drawText(c.t, c.x + 11, 518, 90, 22, Just::centredLeft, false); } g.setColour(L.val.withMultipliedAlpha(has ? 1.f : .35f)); g.setFont(kit::fMono(11)); g.drawText(which, 120, 518, 133, 22, Just::centredRight, false);
+    struct C { int x, w; const char* t; }; const C cards[] { { 38, 226, "Shape" }, { 272, 224, "Band" }, { 504, 292, "Dynamics" }, { 804, 170, "Saturation" }, { 982, 160, "Output" } }; for (auto& c : cards) { card(g, { (float) c.x, 510, (float) c.w, 182 }, L); g.setColour(L.ttl.withMultipliedAlpha(has || c.x > 900 ? 1.f : .35f)); g.setFont(kit::fBold(16, 0)); g.drawText(c.t, c.x + 11, 518, 90, 22, Just::centredLeft, false); } g.setColour(L.val.withMultipliedAlpha(has ? 1.f : .35f)); g.setFont(kit::fMono(11)); g.drawText(which, 120, 518, 133, 22, Just::centredRight, false);
 }
 void EqBody::timerCallback()
 {
