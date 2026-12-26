@@ -8,7 +8,7 @@ css=cut('<style>','</style>',True).replace('</style>',rd('extra.css')+'</style>'
 hd=cut('  <div class="hd n"','  <div class="cheek l"');pr=cut('     <button class="btn" id="pprev"','    </div>\n    <div class="sp">')
 logo=open(os.path.join(h,'../packaging/icon/purrreq.svg')).read().replace('width="512" height="512"','width="40" height="40" aria-label="cat head"')
 body=rd('body.html').replace('@@HANDLES@@',hd).replace('@@LOGO@@',logo).replace('@@PRESETS@@',pr)
-gen=cut('/* ---------- test sounds','function setSource');wood=cut('const WALNUT_L','function buildChoices');tips=cut('/* ---------- tooltips',"$('#pname').onchange");pj=cut('const allKeys','$(\'#pexp\')').replace('Factory presets cannot','Factory presets cannot')
+gen=rd('loops.js');wood=cut('const WALNUT_L','function buildChoices');tips=cut('/* ---------- tooltips',"$('#pname').onchange");pj=cut('const allKeys','$(\'#pexp\')').replace('Factory presets cannot','Factory presets cannot')
 win=cut('/* ---------- window size','/* ---------- start').replace('DH=696','DH=700')
 js=rd('ui.js')
 for k,v in dict(GEN=gen,WOOD=wood,TIPS=tips,PRESETJS=pj,WINDOW=win).items(): js=js.replace('@@'+k+'@@',v)

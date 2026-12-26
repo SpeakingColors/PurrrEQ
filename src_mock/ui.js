@@ -23,7 +23,7 @@ async function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webk
  catch(x){const en=new E(ac.sampleRate);en.post=onEng;const sp=ac.createScriptProcessor(4096,1,2);const pL=new Float32Array(4096),pR=new Float32Array(4096);sp.onaudioprocess=e=>{const b=e.outputBuffer;en.process(b.getChannelData(0),b.getChannelData(1),b.length,pL,pR);};sp.connect(anO);sp.connect(anI);anO.connect(ac.destination);send=d=>en.msg(d);$('#rigmsg').textContent='Audio engine: fallback on the page thread, may stutter in this browser';}
  push();setSource($('#src').value);}
 @@GEN@@
-function setSource(n){if(!ac)return;const s=n==='file'&&cache.file?cache.file:gen(n,ac.sampleRate);send({t:'src',L:s.L.slice(),R:s.R.slice()});}
+fillLoops($('#src'));if(typeof MY_FIRST!=='undefined')$('#src').value='my:'+MY_FIRST;
 const mt={v:[-90,-90,-90,-90],pk:[-90,-90],clip:[0,0],dg:[],lv:[],wet:[],mk:0},seen_={};let lastEng=0;function onEng(d){if(d.t!=='m')return;lastEng=performance.now();for(let i=0;i<4;i++){const v=20*Math.log10(d.pk[i]+1e-9);mt.v[i]=Math.max(v,mt.v[i]-1.2);const s=i>>1;mt.pk[s]=Math.max(mt.pk[s],v);if(v>0)mt.clip[s]=1;}mt.dg=d.dg;mt.lv=d.lv;mt.wet=d.wet;mt.mk=d.mk;}
 /* ---------- knobs ---------- */
 const toN=(d,v)=>d.log?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min),fromN=(d,n)=>{n=clamp(n,0,1);return d.log?d.min*Math.pow(d.max/d.min,n):d.min+n*(d.max-d.min);};const GL=['scale','out'];const getV=id=>GL.includes(id)?P.g[id]:cur_()?cur_()[id]:PD[id].def;
