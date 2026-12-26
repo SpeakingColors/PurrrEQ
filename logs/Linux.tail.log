@@ -1,0 +1,400 @@
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:22:39: note: shadowed declaration is here
+   22 |         juce::PropertiesFile::Options o; o.applicationName = "settings"; o.filenameSuffix = "xml"; file = std::make_unique<juce::PropertiesFile>(Presets::root(prod.name).getChildFile("settings.xml"), o);
+      |                                       ^
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:57:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |             ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:57:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |                                                                                                                       ^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:60:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp: In member function ‘void EqBody::put(const juce::String&, float)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:35:118: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   35 | void EqBody::put(const String& id, float v) { auto& a = q(id); const float to = a.convertTo0to1(v); if (a.getValue() == to) return; a.beginChangeGesture(); a.setValueNotifyingHost(to); a.endChangeGesture(); }
+      |                                                                                                         ~~~~~~~~~~~~~^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp: In member function ‘void EqBody::select(int)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:38:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   38 |     if (i == sel && ! bandParts.isEmpty()) return; sel = disp->sel = dynV->sel = satV->sel = i; if (p.solo >= 0) p.solo = i; const int s = juce::jmax(0, i); kn.clear(); bandParts.clear(); auto add = [this](auto* c, int x, int y, int w, int h) { bandParts.add(c); addAndMakeVisible(c); c->setBounds(x, y, w, h); return c; }; auto id = [&](const char* w) -> juce::RangedAudioParameter& { return q(par::id(s, w)); };
+      |     ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:38:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   38 |     if (i == sel && ! bandParts.isEmpty()) return; sel = disp->sel = dynV->sel = satV->sel = i; if (p.solo >= 0) p.solo = i; const int s = juce::jmax(0, i); kn.clear(); bandParts.clear(); auto add = [this](auto* c, int x, int y, int w, int h) { bandParts.add(c); addAndMakeVisible(c); c->setBounds(x, y, w, h); return c; }; auto id = [&](const char* w) -> juce::RangedAudioParameter& { return q(par::id(s, w)); };
+      |                                                    ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:41:221: warning: declaration of ‘at’ shadows a member of ‘EqBody’ [-Wshadow]
+   41 |     onB = add(new kit::Toggle(ui, id("on"), "On", "This band on or off. Alt click a dot does the same."), 410, 518, 32, 22); onB->h = 13; onB->hue = hue::good; onB->setTitle("Band on"); const std::pair<const char*, int> at[] { { "f", 285 }, { "g", 352 }, { "q", 420 }, { "thr", 515 }, { "range", 569 }, { "ratio", 623 }, { "atk", 677 }, { "rel", 731 }, { "drive", 820 }, { "mix", 894 } }; for (auto& [k, x] : at) { const bool tight = x > 500 && x < 800; kn[k] = add(new EqKnob(ui, id(k), par::of(k), tight, s), x, 552, tight ? 53 : 64, 92); }
+      |                                                                                                                                                                                                                             ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:69:51: note: shadowed declaration is here
+   69 |     std::vector<Shot> past; Shot seen, other; int at = -1, still = 0; bool hasOther = false, side = false; void showTravel() { undoB.setEnabled(at > 0); redoB.setEnabled(at < (int) past.size() - 1); undoB.repaint(); redoB.repaint(); }
+      |                                                   ^~
+In file included from /home/runner/work/PurrrEQ/PurrrEQ/src/Views.h:5,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/src/Editor.h:2,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp:2:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:25:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:25:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp: In member function ‘void Feed::tick(double)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:35:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   35 |     if (frozen) return; if (live) { const bool learn = top > .001f; spectrum(l.in, now, sI, in, learn, k); spectrum(l.out, now, sO, out, false, k); if (learn) ++avN; } else for (auto* r : { &in, &out }) for (auto& v : *r) v = juce::jmax(-120., v - 1.1 * k);
+      |     ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:35:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   35 |     if (frozen) return; if (live) { const bool learn = top > .001f; spectrum(l.in, now, sI, in, learn, k); spectrum(l.out, now, sO, out, false, k); if (learn) ++avN; } else for (auto* r : { &in, &out }) for (auto& v : *r) v = juce::jmax(-120., v - 1.1 * k);
+      |                         ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp: In member function ‘void Display::curves(const eq::Params&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:43:65: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   43 |     const double now = feed.p.rate.load(); const bool all = now != sr; sr = now; bool changed = all; for (size_t i = 0; i < (size_t) eq::kBands; ++i)
+      |                                                             ~~~~^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:45:153: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   45 |         const auto& b = q.b[i]; auto& s = seen[i]; const bool on = b.used && b.on; const auto& o = s.b; if (! all && s.shown == on && (! on || (s.scale == q.scale && o.type == b.type && o.slope == b.slope && o.f == b.f && o.g == b.g && o.q == b.q && o.dyn == b.dyn && o.range == b.range))) continue;
+      |                                                                                                                                                 ~~~~~~~~^~~~~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:45:213: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   45 |         const auto& b = q.b[i]; auto& s = seen[i]; const bool on = b.used && b.on; const auto& o = s.b; if (! all && s.shown == on && (! on || (s.scale == q.scale && o.type == b.type && o.slope == b.slope && o.f == b.f && o.g == b.g && o.q == b.q && o.dyn == b.dyn && o.range == b.range))) continue;
+      |                                                                                                                                                                                                                 ~~~~^~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:45:227: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   45 |         const auto& b = q.b[i]; auto& s = seen[i]; const bool on = b.used && b.on; const auto& o = s.b; if (! all && s.shown == on && (! on || (s.scale == q.scale && o.type == b.type && o.slope == b.slope && o.f == b.f && o.g == b.g && o.q == b.q && o.dyn == b.dyn && o.range == b.range))) continue;
+      |                                                                                                                                                                                                                               ~~~~^~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:45:241: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   45 |         const auto& b = q.b[i]; auto& s = seen[i]; const bool on = b.used && b.on; const auto& o = s.b; if (! all && s.shown == on && (! on || (s.scale == q.scale && o.type == b.type && o.slope == b.slope && o.f == b.f && o.g == b.g && o.q == b.q && o.dyn == b.dyn && o.range == b.range))) continue;
+      |                                                                                                                                                                                                                                             ~~~~^~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:45:277: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   45 |         const auto& b = q.b[i]; auto& s = seen[i]; const bool on = b.used && b.on; const auto& o = s.b; if (! all && s.shown == on && (! on || (s.scale == q.scale && o.type == b.type && o.slope == b.slope && o.f == b.f && o.g == b.g && o.q == b.q && o.dyn == b.dyn && o.range == b.range))) continue;
+      |                                                                                                                                                                                                                                                                             ~~~~~~~~^~~~~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In lambda function:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:27:277: warning: declaration of ‘o’ shadows a previous local [-Wshadow]
+   27 |         if (prod.history) { for (auto* b : { &undoB, &redoB, &abB, &copyB }) { b->flat = true; addAndMakeVisible(b); } abB.setTitle("A/B"); undoB.onClick = [this] { travel(-1); }; redoB.onClick = [this] { travel(1); }; abB.onClick = [this] { const auto n = shot(); const auto o = hasOther ? other : n; presets.apply(o.v, o.name, o.own); other = n; hasOther = true; side = ! side; abB.text = side ? "B" : "A"; abB.setToggleState(side, juce::dontSendNotification); abB.repaint(); mark(); }; copyB.onClick = [this] { other = shot(); hasOther = true; copyB.text = "Copied"; copyB.repaint(); juce::Timer::callAfterDelay(900, [s = juce::Component::SafePointer<Btn>(&copyB)] { if (s) { s->text = "Copy"; s->repaint(); } }); }; mark(); }
+      |                                                                                                                                                                                                                                                                                     ^
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:22:39: note: shadowed declaration is here
+   22 |         juce::PropertiesFile::Options o; o.applicationName = "settings"; o.filenameSuffix = "xml"; file = std::make_unique<juce::PropertiesFile>(Presets::root(prod.name).getChildFile("settings.xml"), o);
+      |                                       ^
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp: In member function ‘void Display::put(int, const char*, double)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:91:258: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   91 | void Display::put(int slot, const char* what, double v) { const auto id = par::id(slot, what); auto* a = feed.p.apvts.getParameter(id); if (! held.contains(id)) { held.add(id); a->beginChangeGesture(); } const float to = a->convertTo0to1((float) v); if (to != a->getValue()) a->setValueNotifyingHost(to); }
+      |                                                                                                                                                                                                                                                               ~~~^~~~~~~~~~~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp: In member function ‘virtual void Display::mouseDown(const juce::MouseEvent&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:94:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   94 |     if (! e.mods.isLeftButtonDown() || (e.mods.isPopupMenu() && ! e.mods.isCommandDown())) return; const int i = hit(e.position); if (i < 0) return; if (e.mods.isAltDown()) { if (onSwitch) onSwitch(i); return; } if (onSelect) onSelect(i); drag = i; last = at = e.position; const auto d = dotAt(i); off = at - d; setMouseCursor(juce::MouseCursor::DraggingHandCursor);
+      |     ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:94:100: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   94 |     if (! e.mods.isLeftButtonDown() || (e.mods.isPopupMenu() && ! e.mods.isCommandDown())) return; const int i = hit(e.position); if (i < 0) return; if (e.mods.isAltDown()) { if (onSwitch) onSwitch(i); return; } if (onSelect) onSelect(i); drag = i; last = at = e.position; const auto d = dotAt(i); off = at - d; setMouseCursor(juce::MouseCursor::DraggingHandCursor);
+      |                                                                                                    ^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp: In member function ‘virtual void Display::mouseDrag(const juce::MouseEvent&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:98:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   98 |     if (drag < 0 || e.position == last) return; const auto q = feed.p.params(); const auto& b = q.b[(size_t) drag]; if (! b.used) return; const auto step = (e.position - last) * (e.mods.isShiftDown() ? .2f : 1.f); last = e.position; mouse = e.position;
+      |     ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:98:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   98 |     if (drag < 0 || e.position == last) return; const auto q = feed.p.params(); const auto& b = q.b[(size_t) drag]; if (! b.used) return; const auto step = (e.position - last) * (e.mods.isShiftDown() ? .2f : 1.f); last = e.position; mouse = e.position;
+      |                                                 ^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:57:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |             ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:57:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |                                                                                                                       ^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:60:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp: In member function ‘virtual void Display::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.cpp:108:159: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  108 | void Display::mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) { const int i = hit(e.position); if (i < 0 || drag >= 0 || w.deltaY == 0) return; if (i != sel && onSelect) onSelect(i); put(i, "q", jlimit(.1, 40., feed.p.params().b[(size_t) i].q * std::pow(e.mods.isShiftDown() ? 1.03 : 1.12, w.deltaY > 0 ? 1 : -1))); for (auto& id : held) feed.p.apvts.getParameter(id)->endChangeGesture(); held.clear(); }
+      |                                                                                                                                                      ~~~~~~~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp: In static member function ‘static juce::AudioProcessorValueTreeState::ParameterLayout EqProcessor::layout()’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp:15:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   15 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("auto"), "Auto gain", false)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false));
+      |     ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp:15:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   15 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("auto"), "Auto gain", false)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false));
+      |                                                                ^
+/home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp:20:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   20 |         for (auto& d : par::band()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
+      |         ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp:20:88: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   20 |         for (auto& d : par::band()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
+      |                                                                                        ^
+[ 42%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
+[ 43%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
+[ 45%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+In file included from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:108,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_core/juce_core.h:215,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:55:
+/home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_core/system/juce_PlatformDefs.h:292:38: note: ‘#pragma message: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored’
+  292 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: note: in expansion of macro ‘JUCE_COMPILER_WARNING’
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^~~~~~~~~~~~~~~~~~~~~
+[ 46%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[ 47%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[ 49%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[ 50%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
+[ 52%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 53%] Building C object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 54%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_events/juce_events.cpp.o
+[ 56%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_core/juce_core.cpp.o
+[ 57%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 59%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp.o
+[ 60%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.cpp.o
+[ 61%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[ 63%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[ 64%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp.o
+[ 66%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.cpp.o
+[ 67%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.cpp.o
+[ 69%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.cpp.o
+[ 70%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
+[ 71%] Linking CXX static library PurrrEQ_artefacts/Release/libPurrrEQ_SharedCode.a
+[ 71%] Built target PurrrEQ
+[ 74%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 74%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 77%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+<command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+<command-line>: note: this is the location of the previous definition
+[ 78%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 80%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 81%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 83%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 84%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 85%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 87%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 88%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 90%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 91%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 92%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 94%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 95%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+In file included from /home/runner/work/PurrrEQ/PurrrEQ/src/Params.h:4,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/src/Processor.h:3,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:3:
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h: In member function ‘void eq::Engine::listen(int)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:101:227: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  101 |         const bool on = p.solo >= 0 && p.solo < kBands && p.b[(size_t) p.solo].used; if (on) sl = p.b[(size_t) p.solo]; const double w0 = so; so += ((on ? 1 : 0) - so) * glide(m, .005); if (! on && so < 1e-4) { so = 0; if (w0 == 0) return; } const double gl = glide(m, .012); if (w0 < 1e-3) { lf = sl.f; lq = sl.q; lz = {}; } else { lf *= std::pow(sl.f / lf, gl); lq *= std::pow(sl.q / lq, gl); }
+      |                                                                                                                                                                                                                                ~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h: In member function ‘void eq::Engine::band(State&, const eq::Band&, int, int)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:111:30: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  111 |         if (need) { if (s.df != s.f || s.dq != s.q || s.dt != a.type) { s.df = s.f; s.dq = s.q; s.dt = a.type; s.dc = detK(a.type, s.f, s.q, sr); } double e = 0; for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) { const double y = run(s.dc, x[(size_t) c][(size_t) i], s.zs[(size_t) c * 2], s.zs[(size_t) c * 2 + 1]); D[(size_t) c][(size_t) i] = y; e += y * y; } e /= m * (to - from); const double t = (e > s.env ? b.atk : b.rel) / 1000; s.env += (e - s.env) * glide(m, std::max(.0005, t)); s.lvl = 10 * std::log10(2 * s.env + 1e-12); s.heard = true; }
+      |                         ~~~~~^~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:111:45: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  111 |         if (need) { if (s.df != s.f || s.dq != s.q || s.dt != a.type) { s.df = s.f; s.dq = s.q; s.dt = a.type; s.dc = detK(a.type, s.f, s.q, sr); } double e = 0; for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) { const double y = run(s.dc, x[(size_t) c][(size_t) i], s.zs[(size_t) c * 2], s.zs[(size_t) c * 2 + 1]); D[(size_t) c][(size_t) i] = y; e += y * y; } e /= m * (to - from); const double t = (e > s.env ? b.atk : b.rel) / 1000; s.env += (e - s.env) * glide(m, std::max(.0005, t)); s.lvl = 10 * std::log10(2 * s.env + 1e-12); s.heard = true; }
+      |                                        ~~~~~^~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:113:58: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  113 |         const double g = s.g + dg; if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != g) { s.keyed = true; s.kf = s.f; s.kq = s.q; s.kg = g; s.k = sections(a.type, s.f, s.q, a.slope, g, sr); }
+      |                                                     ~~~~~^~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:113:73: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  113 |         const double g = s.g + dg; if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != g) { s.keyed = true; s.kf = s.f; s.kq = s.q; s.kg = g; s.k = sections(a.type, s.f, s.q, a.slope, g, sr); }
+      |                                                                    ~~~~~^~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:113:88: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  113 |         const double g = s.g + dg; if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != g) { s.keyed = true; s.kf = s.f; s.kq = s.q; s.kg = g; s.k = sections(a.type, s.f, s.q, a.slope, g, sr); }
+      |                                                                                   ~~~~~^~~~
+In file included from /home/runner/work/PurrrEQ/PurrrEQ/src/Processor.h:4:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h: In member function ‘juce::Font kit::Btn::softFont() const’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:51:50: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   51 |     juce::Font softFont() const { return fSemi(h == 12 ? 15.f : h, 0); }
+      |                                                ~~^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h: In member function ‘virtual void kit::ValueCtl::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:94:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   94 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { if (isEnabled() && ! dragging && w.deltaY != 0) nudge((w.deltaY > 0 ? 1.f : -1.f) * (e.mods.isShiftDown() ? .004f : .02f)); }
+      |                                                                                                                                  ~~~~~~~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h: In member function ‘virtual void kit::Dialog::paint(juce::Graphics&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:236:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  236 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |             ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:236:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  236 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |                                             ^
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h: In member function ‘virtual void kit::Drop::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:291:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  291 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) { const int to = juce::jlimit(0, names.size() - 1, cur + (w.deltaY > 0 ? 1 : -1)); if (to != cur) at.setValueAsCompleteGesture((float) to); } }
+      |                                                                                                   ~~~~~~~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h: In member function ‘void kit::Presets::load(int)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:322:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  322 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |         ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:322:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  322 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |                                   ^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:323:267: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  323 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) { const auto it = p.v.find(k); const float to = it != p.v.end() ? q->getNormalisableRange().convertTo0to1(q->getNormalisableRange().snapToLegalValue(it->second)) : q->getDefaultValue(); if (q->getValue() != to) { q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); } }
+      |                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:324:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  324 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |         ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:324:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  324 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |                                          ^~~~~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h: In member function ‘bool kit::Presets::parse(const juce::String&, P&) const’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:340:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  340 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |         ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h:340:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  340 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |                                                                                                                                                                                                                                                                                                                                                    ^~~~~~
+In file included from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:69,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/src/Processor.h:2:
+/home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:316:18: warning: ‘virtual void juce::AudioProcessor::processBlockBypassed(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  316 |     virtual void processBlockBypassed (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Processor.h:10:182: note:   by ‘virtual void EqProcessor::processBlockBypassed(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                                                                                                                      ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Processor.h:10:88: note:   by ‘virtual void EqProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                        ^~~~~~~~~~~~
+[ 97%] Linking CXX executable PurrrEQ_artefacts/Release/Standalone/PurrrEQ
+In file included from /home/runner/work/PurrrEQ/PurrrEQ/src/Views.h:5,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/src/Editor.h:2,
+                 from /home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:4:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:25:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:25:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In lambda function:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:27:277: warning: declaration of ‘o’ shadows a previous local [-Wshadow]
+   27 |         if (prod.history) { for (auto* b : { &undoB, &redoB, &abB, &copyB }) { b->flat = true; addAndMakeVisible(b); } abB.setTitle("A/B"); undoB.onClick = [this] { travel(-1); }; redoB.onClick = [this] { travel(1); }; abB.onClick = [this] { const auto n = shot(); const auto o = hasOther ? other : n; presets.apply(o.v, o.name, o.own); other = n; hasOther = true; side = ! side; abB.text = side ? "B" : "A"; abB.setToggleState(side, juce::dontSendNotification); abB.repaint(); mark(); }; copyB.onClick = [this] { other = shot(); hasOther = true; copyB.text = "Copied"; copyB.repaint(); juce::Timer::callAfterDelay(900, [s = juce::Component::SafePointer<Btn>(&copyB)] { if (s) { s->text = "Copy"; s->repaint(); } }); }; mark(); }
+      |                                                                                                                                                                                                                                                                                     ^
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:22:39: note: shadowed declaration is here
+   22 |         juce::PropertiesFile::Options o; o.applicationName = "settings"; o.filenameSuffix = "xml"; file = std::make_unique<juce::PropertiesFile>(Presets::root(prod.name).getChildFile("settings.xml"), o);
+      |                                       ^
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:57:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |             ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:57:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |                                                                                                                       ^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:60:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+In file included from /home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:5:
+/home/runner/work/PurrrEQ/PurrrEQ/tests/kit_tour.h: In lambda function:
+/home/runner/work/PurrrEQ/PurrrEQ/tests/kit_tour.h:13:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |             ^~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/kit_tour.h:13:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |                                                                                      ^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp: In member function ‘virtual void Run::timerCallback()’:
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:27:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   27 |         if (s == 5) body.select(3); if (s == 25) { shot("main"); kit::writeTour(*ed, body, out.getChildFile("tour")); }
+      |         ^~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:27:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   27 |         if (s == 5) body.select(3); if (s == 25) { shot("main"); kit::writeTour(*ed, body, out.getChildFile("tour")); }
+      |                                     ^~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:29:473: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   29 |         if (s == 40) { p.presets.load(0); body.refresh(); check(body.selected() == -1, "Flat has no band"); body.mark(); click("Add band"); check(body.count() == 1 && body.selected() == 0, "a band is added"); drag(0, { 120, -40 }); check(get("b1f") > 1700 && get("b1g") > 2, "dragged to " + String(juce::roundToInt(get("b1f"))) + " Hz, " + String(get("b1g"), 1) + " dB"); drag(0, { 0, 60 }, juce::ModifierKeys::commandModifier); check(get("b1range") < -10 && get("b1dyn") == 1, "Ctrl drag sets the range: " + String(get("b1range"), 1) + " dB"); body.mark(); }
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:31:288: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   31 |         if (s == 42) { click("Copy"); const float f = get("b2f"); set("b2f", 5000); click("A/B"); check(std::abs(get("b2f") - f) < 1, "A/B goes to the other side"); click("A/B"); check(std::abs(get("b2f") - 5000) < 1, "and back"); body.select(1); click("Band pass"); check(get("b2type") == 6, "shape Band pass"); }
+      |                                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:33:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   33 |         if (s > 90 && s < 125) play(.05); if (s == 125) { const float d = body.feed.dg[0]; check(std::abs(d) > .3f, "the cut moves: " + String(d, 1) + " dB, threshold " + String(get("b1thr"), 1)); click("Undo"); check(body.count() == 0, "one undo takes the suggestions away"); }
+      |         ^~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:33:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   33 |         if (s > 90 && s < 125) play(.05); if (s == 125) { const float d = body.feed.dg[0]; check(std::abs(d) > .3f, "the cut moves: " + String(d, 1) + " dB, threshold " + String(get("b1thr"), 1)); click("Undo"); check(body.count() == 0, "one undo takes the suggestions away"); }
+      |                                           ^~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:37:309: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   37 |             p.presets.load(5); set("auto", 1); play(5); const double same = rms(res) - rms(in); check(std::abs(same) < .5, "Auto gain keeps the level: " + String(same, 2) + " dB"); body.refresh(); body.select(0); click("Solo"); play(1); shot("solo"); click("Solo"); click("Bypass"); play(1.5); check(wrong() == 0, "Bypass is the untouched sound"); click("Bypass"); p.presets.load(0); set("auto", 0); play(4); check(wrong() == 0, "Flat is the untouched sound (off by " + String(wrong(), 9) + ")");
+      |                                                                                                                                                                                                                                                                                                             ~~~~~~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/tests/window_test.cpp:37:424: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   37 |             p.presets.load(5); set("auto", 1); play(5); const double same = rms(res) - rms(in); check(std::abs(same) < .5, "Auto gain keeps the level: " + String(same, 2) + " dB"); body.refresh(); body.select(0); click("Solo"); play(1); shot("solo"); click("Solo"); click("Bypass"); play(1.5); check(wrong() == 0, "Bypass is the untouched sound"); click("Bypass"); p.presets.load(0); set("auto", 0); play(4); check(wrong() == 0, "Flat is the untouched sound (off by " + String(wrong(), 9) + ")");
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                ~~~~~~~~^~~~
+[ 97%] Built target PurrrEQ_Standalone
+[ 98%] Linking CXX executable window_test_artefacts/Release/window_test
+[ 98%] Built target window_test
+[100%] Linking CXX shared module PurrrEQ_artefacts/Release/VST3/PurrrEQ.vst3/Contents/x86_64-linux/PurrrEQ.so
+removing moduleinfo.json
+creating /home/runner/work/PurrrEQ/PurrrEQ/build/PurrrEQ_artefacts/Release/VST3/PurrrEQ.vst3/Contents/Resources/moduleinfo.json
+[100%] Built target PurrrEQ_VST3
+ok:   no delay
+ok:   starts flat
+ok:   preset loads five bands
+ok:   Flat has no band
+ok:   button Add band
+ok:   a band is added
+ok:   dragged to 2451 Hz, 3.4 dB
+ok:   Ctrl drag sets the range: -11.1 dB
+ok:   double click adds band 2
+ok:   button Undo
+ok:   undo takes it away
+ok:   button Redo
+ok:   redo brings it back
+ok:   double click removes band 1, band 2 keeps its number
+ok:   button Add band
+ok:   the free number is used again
+ok:   button Clear
+ok:   Clear
+ok:   button Undo
+ok:   undo after Clear
+ok:   button Copy
+ok:   button A/B
+ok:   A/B goes to the other side
+ok:   button A/B
+ok:   and back
+ok:   button Band pass
+ok:   shape Band pass
+ok:   button Sniff
+ok:   Sniff finds 3 ranges, first at 442 Hz, 1308 Hz
+ok:   the cut moves: -3.0 dB, threshold -30.0
+ok:   button Undo
+ok:   one undo takes the suggestions away
+ok:   button Guide
+ok:   button Close
+ok:   button About & Support
+ok:   button Close
+ok:   button Settings
+ok:   button Close
+ok:   button Preset list
+ok:   Auto gain keeps the level: 0.03 dB
+ok:   button Solo
+ok:   button Solo
+ok:   button Bypass
+ok:   Bypass is the untouched sound
+ok:   button Bypass
+ok:   Flat is the untouched sound (off by 0.000000000)
+ok:   runs in mono
+ok:   mono sound comes out
+ok:   preset Flat
+ok:   preset Clean Low End
+ok:   preset Vocal Shine
+ok:   preset Lead De-harsh
+ok:   preset Lead Bite
+ok:   preset Kick Punch
+ok:   preset Bass Tame
+ok:   preset Hat Smooth
+ok:   preset Side Air
+ok:   preset Mix Glue
+ok:   preset Telephone
+ok:   preset Warm Tilt
+ok:   a change shows as changed
+ok:   own preset saved
+ok:   a saved project comes back the same
+ok:   import takes good text and refuses bad
+info: the display takes 4.82965 ms
+info: the maths for it 0.32685 ms
+info: one full picture takes 21.3024 ms
+ok:   closing the window ends Solo
+all passed
