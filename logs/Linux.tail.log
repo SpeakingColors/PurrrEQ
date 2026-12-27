@@ -1,28 +1,28 @@
-   25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
-      |         ^~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:25:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   25 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
-      |                                                                                                                ^~
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In lambda function:
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:27:309: warning: declaration of ‘o’ shadows a previous local [-Wshadow]
-   27 |         if (prod.history) { undoB.sign = 4; redoB.sign = 5; for (auto* b : { &undoB, &redoB, &abB, &copyB }) { b->flat = true; addAndMakeVisible(b); } abB.setTitle("A/B"); undoB.onClick = [this] { travel(-1); }; redoB.onClick = [this] { travel(1); }; abB.onClick = [this] { const auto n = shot(); const auto o = hasOther ? other : n; presets.apply(o.v, o.name, o.own); other = n; hasOther = true; side = ! side; abB.text = side ? "B" : "A"; abB.setToggleState(side, juce::dontSendNotification); abB.repaint(); mark(); }; copyB.onClick = [this] { other = shot(); hasOther = true; copyB.text = "Copied"; copyB.repaint(); juce::Timer::callAfterDelay(900, [s = juce::Component::SafePointer<Btn>(&copyB)] { if (s) { s->text = "Copy"; s->repaint(); } }); }; mark(); }
-      |                                                                                                                                                                                                                                                                                                                     ^
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:22:39: note: shadowed declaration is here
-   22 |         juce::PropertiesFile::Options o; o.applicationName = "settings"; o.filenameSuffix = "xml"; file = std::make_unique<juce::PropertiesFile>(Presets::root(prod.name).getChildFile("settings.xml"), o);
-      |                                       ^
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:57:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |             ^~
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:57:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   57 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom, prod.pinkTo) : String(), c = prod.pinkFrom ? prod.name.substring(prod.pinkTo) : String(); const int wc = juce::GlyphArrangement::getStringWidthInt(nf, c), wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |                                                                                                                       ^~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:60:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |         ^~
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:60:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   60 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |                                                                                                          ^~~~~
+  134 | void Display::mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) { const int i = hit(e.position); if (i < 0 || drag >= 0 || w.deltaY == 0) return; if (i != sel && onSelect) onSelect(i); put(i, "q", jlimit(.1, 40., feed.p.params().b[(size_t) i].q * std::pow(e.mods.isShiftDown() ? 1.03 : 1.12, w.deltaY > 0 ? 1 : -1))); for (auto& id : held) feed.p.apvts.getParameter(id)->endChangeGesture(); held.clear(); }
+      |                                                                                                                                                      ~~~~~~~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp: In member function ‘void EqBody::put(const juce::String&, float)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:35:118: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   35 | void EqBody::put(const String& id, float v) { auto& a = q(id); const float to = a.convertTo0to1(v); if (a.getValue() == to) return; a.beginChangeGesture(); a.setValueNotifyingHost(to); a.endChangeGesture(); }
+      |                                                                                                         ~~~~~~~~~~~~~^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp: In member function ‘void EqBody::select(int)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:38:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   38 |     if (i == sel && ! bandParts.isEmpty()) return; sel = disp->sel = dynV->sel = satV->sel = i; if (p.solo >= 0) p.solo = i; const int s = juce::jmax(0, i); kn.clear(); bandParts.clear(); auto add = [this](auto* c, int x, int y, int w, int h) { bandParts.add(c); addAndMakeVisible(c); c->setBounds(x, y, w, h); return c; }; auto id = [&](const char* w) -> juce::RangedAudioParameter& { return q(par::id(s, w)); };
+      |     ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:38:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   38 |     if (i == sel && ! bandParts.isEmpty()) return; sel = disp->sel = dynV->sel = satV->sel = i; if (p.solo >= 0) p.solo = i; const int s = juce::jmax(0, i); kn.clear(); bandParts.clear(); auto add = [this](auto* c, int x, int y, int w, int h) { bandParts.add(c); addAndMakeVisible(c); c->setBounds(x, y, w, h); return c; }; auto id = [&](const char* w) -> juce::RangedAudioParameter& { return q(par::id(s, w)); };
+      |                                                    ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:42:221: warning: declaration of ‘at’ shadows a member of ‘EqBody’ [-Wshadow]
+   42 |     onB = add(new kit::Toggle(ui, id("on"), "On", "This band on or off. Alt click a dot does the same."), 398, 522, 32, 22); onB->h = 13; onB->hue = hue::good; onB->setTitle("Band on"); const std::pair<const char*, int> at[] { { "f", 273 }, { "g", 340 }, { "q", 407 }, { "thr", 502 }, { "range", 554 }, { "ratio", 606 }, { "atk", 658 }, { "rel", 710 }, { "drive", 793 }, { "mix", 865 }, { "width", 964 }, { "turbo", 1022 } }; for (auto& [k, x] : at) { const bool tight = x > 500 && x < 780, wide = x > 960; kn[k] = add(new EqKnob(ui, id(k), par::of(k), tight, s), x, wide ? 622 : 569, tight ? 53 : wide ? 56 : 64, 92); }
+      |                                                                                                                                                                                                                             ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:69:51: note: shadowed declaration is here
+   69 |     std::vector<Shot> past; Shot seen, other; int at = -1, still = 0; bool hasOther = false, side = false; void showTravel() { undoB.setEnabled(at > 0); redoB.setEnabled(at < (int) past.size() - 1); undoB.repaint(); redoB.repaint(); }
+      |                                                   ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:43:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   43 |     for (int c = getNumChildComponents(); --c >= 0;) if (auto* m = dynamic_cast<kit::Menu*>(getChildComponent(c))) { m->toFront(false); break; } bubbles.toFront(false); sig = {}; disp->repaint();
+      |     ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:43:146: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   43 |     for (int c = getNumChildComponents(); --c >= 0;) if (auto* m = dynamic_cast<kit::Menu*>(getChildComponent(c))) { m->toFront(false); break; } bubbles.toFront(false); sig = {}; disp->repaint();
+      |                                                                                                                                                  ^~~~~~~
 /home/runner/work/PurrrEQ/PurrrEQ/src/Views.h: In member function ‘void Strength::to(float)’:
 /home/runner/work/PurrrEQ/PurrrEQ/src/Views.h:111:160: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
   111 |     float value = 100; std::function<void(float from, float to)> onChange; void to(float v) { v = (float) juce::roundToInt(juce::jlimit(0.f, 200.f, v)); if (v == value) return; const float o = value; value = v; repaint(); if (onChange) onChange(o, v); }
@@ -78,23 +78,23 @@ In file included from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/mod
 [ 70%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
 [ 71%] Linking CXX static library PurrrEQ_artefacts/Release/libPurrrEQ_SharedCode.a
 [ 71%] Built target PurrrEQ
-[ 74%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
-[ 74%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
-[ 77%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 73%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 76%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 76%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
 [ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
 <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
 <command-line>: note: this is the location of the previous definition
-[ 81%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 81%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 81%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 84%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 84%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 85%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 87%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 88%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 90%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 91%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
-[ 92%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 78%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 80%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 81%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 83%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 84%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 85%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 87%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 88%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 90%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 91%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 92%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
 [ 94%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
 [ 95%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
 In file included from /home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:11,
@@ -342,8 +342,8 @@ ok:   button Band pass
 ok:   shape Band pass
 ok:   button Sniff
 ok:   Sniff finds 3 ranges, first at 442 Hz, 1308 Hz
-ok:   the cut moves: -3.0 dB, threshold -30.0
-ok:   Strength 200 doubles the cuts: -3.0 to -6.0
+ok:   the cut moves: -3.1 dB, threshold -30.0
+ok:   Strength 200 doubles the cuts: -3.1 to -6.2
 ok:   and back
 ok:   button Undo
 ok:   undo takes the suggestions away
@@ -393,8 +393,8 @@ ok:   own preset saved
 ok:   a saved project comes back the same
 ok:   a preset from an older version resets the knobs it does not know
 ok:   import takes good text and refuses bad
-info: the display takes 5.62335 ms
-info: the maths for it 0.36545 ms
-info: one full picture takes 23.9416 ms
+info: the display takes 4.811 ms
+info: the maths for it 0.33935 ms
+info: one full picture takes 24.3105 ms
 ok:   closing the window ends Solo
 all passed
