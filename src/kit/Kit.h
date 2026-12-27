@@ -33,8 +33,9 @@ struct Ui
 {
     int look = 1; bool tips = true, power = false, soft = false;      // soft: rounded buttons, words as written, wider type
     String up(const String& t) const { return soft ? t : t.toUpperCase(); }
+    juce::uint32 accent = 0, accent2 = 0;      // the product's own main colour in the default look
     juce::uint32 caption = 0;      // the product's own colour for knob names in the default look, 0: as the look says
-    const Look& L() const { const int i = juce::jlimit(0, 2, look); if (i == 1 && caption) { cur = looks()[1]; cur.cap = Colour(caption); return cur; } return looks()[(size_t) i]; }
+    const Look& L() const { const int i = juce::jlimit(0, 2, look); if (i == 1 && (caption || accent)) { cur = looks()[1]; if (caption) cur.cap = Colour(caption); if (accent) { cur.acc = cur.knob = Colour(accent); cur.selbg = Colour(accent).withAlpha(.18f); cur.selbd = Colour(accent2); } return cur; } return looks()[(size_t) i]; }
 private:
     mutable Look cur = looks()[1];
 };
@@ -46,7 +47,7 @@ class Btn : public juce::Button
 {
 public:
     Btn(Ui& u, const String& t, const String& tip = {}) : juce::Button(t), ui(u), text(t) { setTooltip(tip); setTitle(t); setMouseCursor(juce::MouseCursor::PointingHandCursor); }
-    Ui& ui; String text; float h = 12; int sign = 0; juce::uint32 hue = 0; bool flat = false, plain = false, leftAligned = false, screen = false;      // screen: a dark read-out with a yellow value
+    Ui& ui; String text; float h = 12; int sign = 0; juce::uint32 hue = 0; bool flat = false, plain = false, leftAligned = false, screen = false; juce::Path icon;      // screen: a dark read-out with a yellow value
     int fit(int pad = 9) const { return ui.soft ? juce::roundToInt(juce::GlyphArrangement::getStringWidth(softFont(), text)) + 2 * (pad + 2) : juce::roundToInt(juce::GlyphArrangement::getStringWidth(fBold(h), text.toUpperCase())) + 2 * pad; }
     juce::Font softFont() const { return fSemi(h == 12 ? 15.f : h, 0); }
     /** sign: -1 and 1 arrows, 2 plus, 3 minus, drawn as shapes so no font can miss them. */
@@ -56,8 +57,9 @@ public:
         if (on) { g.setColour(hue ? hc.withAlpha(.17f) : L.selbg); g.fillRoundedRectangle(r, rad); g.setColour(hue ? hc : L.selbd); g.drawRoundedRectangle(r, rad, 1); }
         else { if (! flat && ! plain) { g.setColour(screen ? L.dsp : L.pn2); g.fillRoundedRectangle(r, rad); } if ((flat || plain) && hi) { g.setColour(juce::Colours::white.withAlpha(down ? .12f : .07f)); g.fillRoundedRectangle(r, rad); } if (! flat && ! plain) { g.setColour(hi ? L.selbd.withAlpha(.5f) : L.ln); g.drawRoundedRectangle(r, rad, 1); } }
         if (hasKeyboardFocus(true)) { g.setColour(L.selbd.withAlpha(.7f)); g.drawRoundedRectangle(r.reduced(1), rad, 1); }
-        g.setColour((on ? hue ? hc.brighter(1.2f) : juce::Colours::white : L.tx).withMultipliedAlpha(al)); g.setFont(softFont()); auto t = getLocalBounds().reduced(leftAligned ? 10 : 2, 0); const int w = text.isEmpty() ? 0 : juce::GlyphArrangement::getStringWidthInt(softFont(), text) + 8;
-        if (sign) { const float cx = (float) getWidth() * .5f - (float) w * .5f, cy = (float) getHeight() * .5f; juce::Path q; if (std::abs(sign) == 1) { const float d = (float) sign * 5; q.addTriangle(cx - d, cy - 5, cx - d, cy + 5, cx + d, cy); } else { q.addRectangle(cx - 5, cy - 1, 10, 2); if (sign == 2) q.addRectangle(cx - 1, cy - 5, 2, 10); } g.fillPath(q); if (w) t = t.withTrimmedLeft(16); }
+        g.setColour((on ? hue ? hc.brighter(1.2f) : juce::Colours::white : L.tx).withMultipliedAlpha(al)); g.setFont(softFont()); auto t = getLocalBounds().reduced(leftAligned ? 10 : 2, 0); if (! icon.isEmpty()) { g.setColour(L.acc.withMultipliedAlpha(al)); g.strokePath(icon, juce::PathStrokeType(1.7f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded), juce::AffineTransform::translation(7, (float) getHeight() * .5f - 8)); g.setColour((on ? juce::Colours::white : L.tx).withMultipliedAlpha(al)); t = t.withTrimmedLeft(27); } const int w = text.isEmpty() ? 0 : juce::GlyphArrangement::getStringWidthInt(softFont(), text) + 8;
+        if (sign) { const float cx = (float) getWidth() * .5f - (float) w * .5f, cy = (float) getHeight() * .5f; juce::Path q; if (std::abs(sign) == 1) { const float d = (float) sign * 5; q.addTriangle(cx - d, cy - 5, cx - d, cy + 5, cx + d, cy); } else if (sign > 3) { const float d = sign == 4 ? 1.f : -1.f, x0 = cx - 1; auto P = [&](float px, float py) { return juce::Point<float>(x0 + d * (px - 10) * .85f, cy + (py - 10) * .85f); }; q.startNewSubPath(P(7, 4)); q.lineTo(P(3, 8)); q.lineTo(P(7, 12)); q.startNewSubPath(P(3, 8)); q.lineTo(P(11, 8)); q.cubicTo(P(16.3f, 8), P(16.3f, 16), P(11, 16)); q.lineTo(P(8, 16)); g.strokePath(q, juce::PathStrokeType(1.8f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded)); q.clear(); }      // 4 and 5: undo and redo arrows
+              else { q.addRectangle(cx - 5, cy - 1, 10, 2); if (sign == 2) q.addRectangle(cx - 1, cy - 5, 2, 10); } g.fillPath(q); if (w) t = t.withTrimmedLeft(sign > 3 ? 21 : 16); }
         g.drawText(text, t, leftAligned ? juce::Justification::centredLeft : juce::Justification::centred, true);
     }
     void paintButton(Graphics& g, bool hi, bool down) override
@@ -262,25 +264,49 @@ class Menu : public juce::Component
 {
 public:
     Menu(Ui& u) : ui(u) {}
-    void head(const String& t) { rows.push_back({ t, nullptr }); }
-    void item(const String& t, bool on, std::function<void()> f) { auto* b = new Btn(ui, t); b->plain = b->leftAligned = true; b->h = 14; b->setToggleState(on, juce::dontSendNotification); btns.add(b); addAndMakeVisible(b); b->onClick = [this, f] { auto g = f; close(); if (g) g(); }; rows.push_back({ {}, b }); }
+    void head(const String& t, Colour c = {}) { rows.push_back({ t, nullptr, {}, c }); } void rule() { rows.push_back({ "-", nullptr }); }
+    Btn* item(const String& t, bool on, std::function<void()> f, bool enabled = true, const String& tip = {}, const juce::Path& icon = {}) { auto* b = new Btn(ui, t, tip); b->plain = b->leftAligned = true; b->h = 14; b->icon = icon; b->setEnabled(enabled); b->setToggleState(on, juce::dontSendNotification); btns.add(b); addAndMakeVisible(b); b->onClick = [this, f] { auto g = f; close(); if (g) g(); }; rows.push_back({ {}, b }); return b; }
+    /** Wheel and arrow keys: called with -1 or 1, returns which item is on now. */
+    std::function<int(int)> onStep;
     void open(juce::Component& parent, RI under, int colW = 190)
     {
-        parent.addAndMakeVisible(this); setBounds(parent.getLocalBounds()); const int maxRows = (getHeight() - under.getBottom() - 24) / 24, n = (int) rows.size(), cols = (n + maxRows - 1) / juce::jmax(1, maxRows), per = juce::jmin(maxRows, n);
-        const int w = juce::jmax(colW, under.getWidth()) * cols + 6; box = { juce::jlimit(28, juce::jmax(28, getWidth() - 28 - w), under.getX()), under.getBottom() + 3, w, per * 24 + 6 };
+        parent.addAndMakeVisible(this); setBounds(parent.getLocalBounds()); const int n = (int) rows.size(), below = getHeight() - under.getBottom() - 24, above = under.getY() - 14; const bool up = below < n * 24 + 6 && above > below; const int maxRows = juce::jmax(1, (up ? above : below) / 24), cols = (n + maxRows - 1) / maxRows, per = juce::jmin(maxRows, n);
+        const int w = juce::jmax(colW, under.getWidth()) * cols + 6, h = per * 24 + 6; box = { juce::jlimit(28, juce::jmax(28, getWidth() - 28 - w), under.getX()), up ? under.getY() - 3 - h : under.getBottom() + 3, w, h };
         for (int i = 0; i < n; ++i) { rows[(size_t) i].r = { box.getX() + 3 + (i / per) * ((w - 6) / cols), box.getY() + 3 + (i % per) * 24, (w - 6) / cols, 23 }; if (rows[(size_t) i].b) rows[(size_t) i].b->setBounds(rows[(size_t) i].r); }
         setWantsKeyboardFocus(true); grabKeyboardFocus();
     }
+    void step(int d) { if (! onStep) return; const int k = onStep(d); for (int i = 0; i < btns.size(); ++i) btns[i]->setToggleState(i == k, juce::dontSendNotification); }
+    void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) step(w.deltaY > 0 ? -1 : 1); }
     void close() { if (auto* p = getParentComponent()) p->removeChildComponent(this); juce::MessageManager::callAsync([s = juce::Component::SafePointer<Menu>(this)] { delete s.getComponent(); }); }
     void mouseDown(const juce::MouseEvent&) override { close(); }
-    bool keyPressed(const juce::KeyPress& k) override { if (k == juce::KeyPress::escapeKey) { close(); return true; } return false; }
+    bool keyPressed(const juce::KeyPress& k) override { if (k == juce::KeyPress::escapeKey || k == juce::KeyPress::returnKey) { close(); return true; } if (k == juce::KeyPress::downKey || k == juce::KeyPress::rightKey) { step(1); return true; } if (k == juce::KeyPress::upKey || k == juce::KeyPress::leftKey) { step(-1); return true; } return false; }
     void paint(Graphics& g) override
     {
         const auto& L = ui.L(); const auto r = box.toFloat(); g.setColour(juce::Colours::black.withAlpha(.4f)); g.fillRoundedRectangle(r.translated(0, 4).expanded(3), 8); g.setColour(L.pn); g.fillRoundedRectangle(r, 6); g.setColour(L.selbd); g.drawRoundedRectangle(r.reduced(.5f), 6, 1);
-        g.setColour(L.cap); g.setFont(fBold(11, .1f)); for (auto& i : rows) if (! i.b) g.drawText(ui.up(i.t), i.r.reduced(8, 0), juce::Justification::centredLeft, false);
+        g.setColour(L.cap); g.setFont(fBold(11, .1f)); for (auto& i : rows) if (! i.b) { if (i.t == "-") { g.setColour(juce::Colours::white.withAlpha(.12f)); g.fillRect(i.r.withSizeKeepingCentre(i.r.getWidth() - 12, 1)); continue; } const bool own = ! i.c.isTransparent(); g.setColour(own ? i.c : L.cap); g.setFont(own ? fBold(14, 0) : fBold(11, .1f)); g.drawText(own ? i.t : ui.up(i.t), i.r.reduced(8, 0), juce::Justification::centredLeft, false); }
     }
 private:
-    struct Row { String t; Btn* b; RI r {}; }; Ui& ui; std::vector<Row> rows; juce::OwnedArray<Btn> btns; RI box;
+    struct Row { String t; Btn* b; RI r {}; Colour c {}; }; Ui& ui; std::vector<Row> rows; juce::OwnedArray<Btn> btns; RI box;
+};
+
+/** A dropdown that also turns with the mouse wheel and the arrow keys. The owner says what it shows (text, icon), what the list holds and what one step does. */
+class Pick : public Btn
+{
+public:
+    Pick(Ui& u, juce::Component& windowIn, const String& title, const String& tip, bool withArrows) : Btn(u, title, tip), window(windowIn), arrows(withArrows) { setWantsKeyboardFocus(true); h = 15; onClick = [this] { showList(); }; }
+    std::function<void(Menu&)> fill; std::function<int(int)> step;      // step: -1 or 1, answers which item of the list is on now
+    void showList() { auto* m = new Menu(ui); fill(*m); m->onStep = step; m->open(window, window.getLocalArea(this, getLocalBounds()), 172); }
+    void mouseUp(const juce::MouseEvent& e) override { const int z = zone(e.x); if (z && isEnabled() && getLocalBounds().contains(e.getPosition())) { setState(buttonNormal); step(z); return; } Btn::mouseUp(e); }
+    void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0 && isEnabled()) step(w.deltaY > 0 ? -1 : 1); }
+    bool keyPressed(const juce::KeyPress& k) override { if (k == juce::KeyPress::downKey || k == juce::KeyPress::rightKey) { step(1); return true; } if (k == juce::KeyPress::upKey || k == juce::KeyPress::leftKey) { step(-1); return true; } if (k == juce::KeyPress::returnKey || k == juce::KeyPress::spaceKey) { showList(); return true; } return false; }
+    void paintButton(Graphics& g, bool hi, bool) override
+    {
+        const auto& L = ui.L(); const auto r = getLocalBounds().toFloat().reduced(.5f); const float al = isEnabled() ? 1.f : .45f, cy = r.getCentreY(), x1 = r.getRight(); g.setColour(L.dsp); g.fillRoundedRectangle(r, 9); g.setColour(hi || hasKeyboardFocus(true) ? L.selbd : L.ln); g.drawRoundedRectangle(r, 9, 1); int left = 9;
+        if (! icon.isEmpty()) { g.setColour(L.acc.withMultipliedAlpha(al)); g.strokePath(icon, juce::PathStrokeType(1.7f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded), juce::AffineTransform::translation(9, cy - 8)); left = 36; } g.setColour(juce::Colours::white.withAlpha(al)); g.setFont(fSemi(h, 0)); g.drawText(text, getLocalBounds().withTrimmedLeft(left).withTrimmedRight(arrows ? 48 : 20), juce::Justification::centredLeft, true);
+        g.setColour(Colour(0xff6CC9F5).withMultipliedAlpha(al)); juce::Path t; if (arrows) { t.addTriangle(x1 - 30, cy - 4, x1 - 30, cy + 4, x1 - 37, cy); t.addTriangle(x1 - 14, cy - 4, x1 - 14, cy + 4, x1 - 7, cy); } else t.addTriangle(x1 - 15, cy - 3, x1 - 7, cy - 3, x1 - 11, cy + 4); g.fillPath(t);
+    }
+private:
+    int zone(int x) const { return ! arrows ? 0 : x > getWidth() - 22 ? 1 : x > getWidth() - 45 ? -1 : 0; } juce::Component& window; bool arrows;
 };
 
 /** A choice parameter as a dropdown. */
@@ -337,7 +363,7 @@ public:
     bool parse(const String& t, P& out) const
     {
         const auto j = juce::JSON::parse(t); auto* o = j["params"].getDynamicObject(); if (! o) return false; int n = 0; out.name = clean(j["name"].toString()); out.extra = j["extra"];
-        for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+        for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } else out.v[k] = q->getNormalisableRange().convertFrom0to1(q->getDefaultValue()); return n > 0;      // a knob the preset does not know yet goes to its default
     }
     bool importText(const String& t) { P p; if (! parse(t, p)) return false; for (auto& [k, v] : p.v) if (auto* q = st.getParameter(k)) q->setValueNotifyingHost(q->getNormalisableRange().convertTo0to1(v)); if (setExtra) setExtra(p.extra); String n = p.name.isEmpty() ? String("Imported") : p.name; for (int i = 2; exists(n); ++i) n = p.name + " " + String(i); return save(n); }
     const std::vector<P>& all() const { return list; }

@@ -10,13 +10,15 @@ An equaliser with everything in one window: EQ, dynamics and saturation in every
 
 ## What it does
 - Up to 24 bands: bell, shelves, cuts, notch, band pass and tilt. Shelves and cuts from 6 to 96 dB per octave.
-- Dynamics in every bell and shelf: compress, expand, or lift quiet parts, with threshold, range, ratio, attack and release.
+- Eight types of EQ, chosen per dot: clean, linear phase, analog, tube, transformer, butter (smooth highs), passive and digital.
+- Dynamics on every shape: compress, expand, or lift quiet parts, with threshold, range, ratio, attack and release.
 - Saturation in every bell and shelf: Tape, Tube, Crunch and Fold, for that range only, level matched, 4x oversampled.
-- Each band on both sides, left, right, middle or sides.
-- Sniff listens to your sound and suggests soft dynamic cuts where something sticks out.
+- Each band on both sides, left, right, middle or sides, with Width and Turbo for bells and shelves.
+- Peaks: dB, note and frequency on the loudest tones while the sound plays.
+- Sniff listens to your sound and suggests soft dynamic cuts where something sticks out, as strong as you like.
 - Solo a band to hunt for a tone, A/B, undo, auto gain, an amount knob for the whole curve.
 - The curve stays true up to 20 kHz: bells near the top are not squashed.
-- No added delay.
+- No added delay, except while a linear phase dot is on (88 ms at 48 kHz, reported to the DAW).
 
 ## Install
 One zip for all systems. Linux: open the `linux` folder and double click `PurrrEQ-Setup`. Windows: run the `.exe`. macOS: open the `.pkg`. Details, removing and the "unknown publisher" warning: `INSTALL.txt`. Works offline.

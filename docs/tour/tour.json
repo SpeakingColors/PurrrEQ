@@ -106,312 +106,347 @@
   },
   {
     "n": 22,
+    "name": "Sniff strength",
+    "tip": "How strong Sniff works. Drag it before or after: the cuts it made follow. 0 is off, 100 is normal, 200 is deep and picky. Double click for 100."
+  },
+  {
+    "n": 23,
+    "name": "Peaks",
+    "tip": "Peaks: writes dB, note and frequency on the loudest tones while the sound plays. Works with a flat EQ too. Shortcut P."
+  },
+  {
+    "n": 24,
     "name": "Clear",
     "tip": "Remove every band. Undo brings them back."
   },
   {
-    "n": 23,
+    "n": 25,
     "name": "Scale 3",
     "tip": "Scale of the curve: 3 dB up and down."
   },
   {
-    "n": 24,
+    "n": 26,
     "name": "Scale 6",
     "tip": "Scale of the curve: 6 dB up and down."
   },
   {
-    "n": 25,
+    "n": 27,
     "name": "Scale 12",
     "tip": "Scale of the curve: 12 dB up and down."
   },
   {
-    "n": 26,
+    "n": 28,
     "name": "Scale 30",
     "tip": "Scale of the curve: 30 dB up and down."
   },
   {
-    "n": 27,
-    "name": "Band 1",
-    "tip": "Band 1: Low cut at 90 Hz. Click to edit it here."
-  },
-  {
-    "n": 28,
-    "name": "Band 2",
-    "tip": "Band 2: Bell at 300 Hz. Click to edit it here."
-  },
-  {
     "n": 29,
-    "name": "Band 3",
-    "tip": "Band 3: Bell at 3 kHz. Click to edit it here."
+    "name": "Band 1",
+    "tip": "Band 1: Low cut at 90 Hz, Clean. Click to edit it here."
   },
   {
     "n": 30,
-    "name": "Band 4",
-    "tip": "Band 4: Bell at 7.2 kHz, dynamic. Click to edit it here."
+    "name": "Band 2",
+    "tip": "Band 2: Bell at 300 Hz, Clean. Click to edit it here."
   },
   {
     "n": 31,
-    "name": "Band 5",
-    "tip": "Band 5: High shelf at 11 kHz. Click to edit it here."
+    "name": "Band 3",
+    "tip": "Band 3: Bell at 3 kHz, Clean. Click to edit it here."
   },
   {
     "n": 32,
+    "name": "Band 4",
+    "tip": "Band 4: Bell at 7.2 kHz, dynamic, Clean. Click to edit it here."
+  },
+  {
+    "n": 33,
+    "name": "Band 5",
+    "tip": "Band 5: High shelf at 11 kHz, Clean. Click to edit it here."
+  },
+  {
+    "n": 34,
     "name": "Add band",
     "tip": "Add a band (up to 24). Double click an empty spot on the display also adds one."
   },
   {
-    "n": 33,
+    "n": 35,
     "name": "Remove band",
     "tip": "Remove this band. Double click its dot on the display does the same."
   },
   {
-    "n": 34,
+    "n": 36,
     "name": "Solo",
     "tip": "Solo: hear only the range this band works on. Drag the dot while it is on to find a tone."
   },
   {
-    "n": 35,
+    "n": 37,
     "name": "Band movement",
     "tip": "How much this band moves right now: pink pulls down, mint pushes up. The yellow line is its level, the white mark the threshold."
   },
   {
-    "n": 36,
+    "n": 38,
+    "name": "Mono check",
+    "tip": "Mono check of the whole sound: right is safe, left means it gets thinner when everything is played in mono."
+  },
+  {
+    "n": 39,
     "name": "Saturation shape",
     "tip": "The shape that bends the sound of this band. The dot shows how hard it is driven."
   },
   {
-    "n": 37,
+    "n": 40,
+    "name": "Input",
+    "tip": "Level going into the EQ. More input drives the coloured EQ types, Drive and Dynamics harder."
+  },
+  {
+    "n": 41,
     "name": "Amount",
     "tip": "Scales the gain of every band at once. 0 is flat, 100 is as set, 200 is double."
   },
   {
-    "n": 38,
+    "n": 42,
     "name": "Output",
     "tip": "Output level after the EQ."
   },
   {
-    "n": 39,
+    "n": 43,
     "name": "Auto gain",
     "tip": "Auto gain: keeps the sound as loud as before the EQ, so you judge the tone and not the level. Shortcut A."
   },
   {
-    "n": 40,
+    "n": 44,
     "name": "Bypass",
     "tip": "Bypass: compare with the untouched sound. Shortcut B."
   },
   {
-    "n": 41,
+    "n": 45,
     "name": "Bell",
     "tip": "Bell: lifts or cuts around one frequency."
   },
   {
-    "n": 42,
+    "n": 46,
     "name": "Low shelf",
     "tip": "Low shelf: lifts or cuts everything below."
   },
   {
-    "n": 43,
+    "n": 47,
     "name": "High shelf",
     "tip": "High shelf: lifts or cuts everything above."
   },
   {
-    "n": 44,
+    "n": 48,
     "name": "Low cut",
     "tip": "Low cut: removes everything below."
   },
   {
-    "n": 45,
+    "n": 49,
     "name": "High cut",
     "tip": "High cut: removes everything above."
   },
   {
-    "n": 46,
+    "n": 50,
     "name": "Notch",
     "tip": "Notch: takes out one narrow tone completely."
   },
   {
-    "n": 47,
+    "n": 51,
     "name": "Band pass",
     "tip": "Band pass: keeps only this range."
   },
   {
-    "n": 48,
+    "n": 52,
     "name": "Tilt",
     "tip": "Tilt: turns the whole sound darker or brighter around this frequency."
   },
   {
-    "n": 49,
+    "n": 53,
     "name": "Slope",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 50,
+    "n": 54,
     "name": "Slope 6",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 51,
+    "n": 55,
     "name": "Slope 12",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 52,
+    "n": 56,
     "name": "Slope 18",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 53,
+    "n": 57,
     "name": "Slope 24",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 54,
+    "n": 58,
     "name": "Slope 36",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 55,
+    "n": 59,
     "name": "Slope 48",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 56,
+    "n": 60,
     "name": "Slope 72",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 57,
+    "n": 61,
     "name": "Slope 96",
     "tip": "Slope: how steep the shelf or cut is, in dB per octave. 6 is very soft, 96 is almost a wall."
   },
   {
-    "n": 58,
+    "n": 62,
     "name": "Side",
     "tip": "Where this band works: both sides, only left, only right, only the middle or only the sides of the stereo image."
   },
   {
-    "n": 59,
+    "n": 63,
     "name": "Side Stereo",
     "tip": "Where this band works: both sides, only left, only right, only the middle or only the sides of the stereo image."
   },
   {
-    "n": 60,
+    "n": 64,
     "name": "Side Left",
     "tip": "Where this band works: both sides, only left, only right, only the middle or only the sides of the stereo image."
   },
   {
-    "n": 61,
+    "n": 65,
     "name": "Side Right",
     "tip": "Where this band works: both sides, only left, only right, only the middle or only the sides of the stereo image."
   },
   {
-    "n": 62,
+    "n": 66,
     "name": "Side Mid",
     "tip": "Where this band works: both sides, only left, only right, only the middle or only the sides of the stereo image."
   },
   {
-    "n": 63,
+    "n": 67,
     "name": "Side Side",
     "tip": "Where this band works: both sides, only left, only right, only the middle or only the sides of the stereo image."
   },
   {
-    "n": 64,
+    "n": 68,
     "name": "Dynamics",
     "tip": "Off: a normal EQ band. Above: acts when this range gets louder than the threshold (range down = compressor, range up = expander). Below: acts when it gets quieter (range up lifts quiet parts, range down makes them quieter still)."
   },
   {
-    "n": 65,
+    "n": 69,
     "name": "Dynamics Off",
     "tip": "Off: a normal EQ band. Above: acts when this range gets louder than the threshold (range down = compressor, range up = expander). Below: acts when it gets quieter (range up lifts quiet parts, range down makes them quieter still)."
   },
   {
-    "n": 66,
+    "n": 70,
     "name": "Dynamics Above",
     "tip": "Off: a normal EQ band. Above: acts when this range gets louder than the threshold (range down = compressor, range up = expander). Below: acts when it gets quieter (range up lifts quiet parts, range down makes them quieter still)."
   },
   {
-    "n": 67,
+    "n": 71,
     "name": "Dynamics Below",
     "tip": "Off: a normal EQ band. Above: acts when this range gets louder than the threshold (range down = compressor, range up = expander). Below: acts when it gets quieter (range up lifts quiet parts, range down makes them quieter still)."
   },
   {
-    "n": 68,
+    "n": 72,
     "name": "Saturation",
     "tip": "Tape: soft and round. Tube: warm, adds even harmonics. Crunch: hard edge. Fold: bright and synthetic."
   },
   {
-    "n": 69,
+    "n": 73,
     "name": "Saturation Tape",
     "tip": "Tape: soft and round. Tube: warm, adds even harmonics. Crunch: hard edge. Fold: bright and synthetic."
   },
   {
-    "n": 70,
+    "n": 74,
     "name": "Saturation Tube",
     "tip": "Tape: soft and round. Tube: warm, adds even harmonics. Crunch: hard edge. Fold: bright and synthetic."
   },
   {
-    "n": 71,
+    "n": 75,
     "name": "Saturation Crunch",
     "tip": "Tape: soft and round. Tube: warm, adds even harmonics. Crunch: hard edge. Fold: bright and synthetic."
   },
   {
-    "n": 72,
+    "n": 76,
     "name": "Saturation Fold",
     "tip": "Tape: soft and round. Tube: warm, adds even harmonics. Crunch: hard edge. Fold: bright and synthetic."
   },
   {
-    "n": 73,
+    "n": 77,
+    "name": "EQ type",
+    "tip": "EQ type of this dot. Standard: exact and invisible. No delay, no colour. Click for the list, or use the mouse wheel or the arrow keys."
+  },
+  {
+    "n": 78,
     "name": "Band on",
     "tip": "This band on or off. Alt click a dot does the same."
   },
   {
-    "n": 74,
+    "n": 79,
     "name": "Freq",
     "tip": "Frequency of this band. Drag up or down, Shift for fine steps, double click for default. You can also drag its dot on the display."
   },
   {
-    "n": 75,
+    "n": 80,
     "name": "Gain",
     "tip": "How much this band lifts or cuts."
   },
   {
-    "n": 76,
-    "name": "Width Q",
+    "n": 81,
+    "name": "Q",
     "tip": "Width of this band. Low is wide, high is narrow. The mouse wheel on a dot does the same."
   },
   {
-    "n": 77,
+    "n": 82,
     "name": "Threshold",
     "tip": "The level of this range where the band starts to move."
   },
   {
-    "n": 78,
+    "n": 83,
     "name": "Range",
     "tip": "The most this band may move. Down is a compressor, up is an expander. Ctrl drag a dot on the display does the same."
   },
   {
-    "n": 79,
+    "n": 84,
     "name": "Ratio",
     "tip": "How strongly it reacts. 2:1 is gentle, 10:1 nearly holds the level still."
   },
   {
-    "n": 80,
+    "n": 85,
     "name": "Attack",
     "tip": "How fast it reacts."
   },
   {
-    "n": 81,
+    "n": 86,
     "name": "Release",
     "tip": "How fast it lets go."
   },
   {
-    "n": 82,
+    "n": 87,
     "name": "Drive",
     "tip": "Adds harmonics to this range only. The level is matched, so you hear more colour and not more volume."
   },
   {
-    "n": 83,
+    "n": 88,
     "name": "Mix",
     "tip": "How much of the harmonics is added."
+  },
+  {
+    "n": 89,
+    "name": "Width",
+    "tip": "How wide this range is. 0 is mono, 100 is as it was, 200 is extra wide. Only this range changes."
+  },
+  {
+    "n": 90,
+    "name": "Turbo",
+    "tip": "Stereo Turbo: the right side of this range comes a few milliseconds later, so it opens up very wide. Best on mids and highs. Watch the mono check."
   }
 ]

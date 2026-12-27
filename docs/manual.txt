@@ -15,14 +15,34 @@ It is free and open source, made by Studio 87. It collects nothing and works ful
 
 - Shapes: Bell, Low shelf, High shelf, Low cut, High cut, Notch, Band pass and Tilt. Double clicking far left or far right makes a cut by itself.
 - Slope: 6 to 96 dB per octave, for shelves and cuts.
-- Freq, Gain and Width Q. High Q is narrow.
+- Freq, Gain and Q. High Q is narrow, low Q is wide.
 - Stereo, Left, Right, Mid, Side: where the band works. Mid is the middle of the stereo image, Side is everything else.
 - On and Solo. Solo plays only the range of this band: drag the dot while it is on to hunt for an ugly tone.
 - A band keeps its number and colour when you remove another one, so automation in your DAW stays on the right band.
 
+# EQ type
+
+Every dot has its own type of EQ. Click for the list, turn the mouse wheel, or use the arrow keys. The coloured types work even with Gain and Drive at zero.
+
+- Clean: the standard. Exact, no colour, no delay.
+- Linear: changes only the tone and never smears the timing. Great for low cuts and mastering. It adds 88 ms of delay at 48 kHz, but only while a dot uses it, so it is not for playing live. Your DAW moves the other tracks to match.
+- Analog: like a mixing desk, narrower the more you push it.
+- Tube: wide and warm. Transformer: thick and slow, for lows and low mids.
+- Butter: for smooth highs. Extra wide, a touch of tape, and it softly catches moments that jump out.
+- Passive: a boost comes with a little dip beside it. Digital: tight and clinical, pinched near the very top.
+
+For example: a Linear low cut, Tube in the mids and Butter on the highs. The preset Three Flavours is set up like that.
+
+# Stereo
+
+- Width: 0 makes this range mono, 100 leaves it as it was, 200 is extra wide. Turbo: the right side of this range comes up to 12 ms later, so it opens up very wide.
+- Both work on bells and shelves. The mono check shows whether the sound gets thinner in mono: right is safe.
+
 # Dynamics
 
-For bells and shelves. The band listens to its own range.
+Works on every shape and every EQ type. The band listens to its own range.
+
+- Bell, shelves and Tilt: the gain moves. Low cut and High cut: the cut slides, so what it removes gets quieter by the Range. Notch: open at rest, it closes when it is triggered. Band pass: its range gets quieter or louder.
 
 - Above acts when the range gets louder than the Threshold. Range down makes it a compressor, for example against harsh notes. Range up makes it an expander.
 - Below acts when it gets quieter. Range up lifts quiet parts, Range down makes them quieter still.
@@ -35,29 +55,32 @@ For bells and shelves. Drive adds harmonics to this range only, level matched, s
 
 # Sniff
 
-Play your sound for a few seconds, then press Sniff. It finds up to four ranges that stick out and adds soft dynamic cuts for them. They are suggestions: listen, change them, or press Undo.
+Play your sound for a few seconds, then press Sniff. It finds up to four ranges that stick out and adds soft dynamic cuts for them. They are suggestions: listen, change them, or press Undo. Strength makes the cuts softer or stronger, before and after: 100 is normal, above 140 it also looks for more ranges.
 
 # The display
 
 - Mint is the sound going in, sky is the sound coming out. The scale on the right is for them.
 - The thick yellow line is the whole EQ. The thin white line is what it does right now. Dashed lines show how far a dynamic band may go.
 - Scale 3, 6, 12 or 30 dB changes how large the curve looks. Freeze holds the spectrum.
+- Peaks writes dB, note and frequency on the loudest tones while the sound plays, also with no bands at all.
 
-# Output
+# Levels
 
+- Input is the level going into the EQ. More input drives the coloured types, Drive and Dynamics harder.
 - Amount scales the gain of every band at once: 0 is flat, 100 is as set, 200 is double.
 - Out is the level after the EQ. Auto gain keeps the sound as loud as before the EQ.
 
 # Good to know
 
-- It adds no delay. The filters work like analog ones, so they shift the phase a little around each band, as most equalisers do.
-- With no bands, or on Bypass, the sound comes out untouched.
+- It adds no delay, except while a Linear dot is on. The other filters work like analog ones, so they shift the phase a little around each band, as most equalisers do.
+- With no bands, or on Bypass, the sound comes out untouched (on Bypass a Linear dot keeps its delay, so nothing jumps).
+- On Linear dots the resting curve is fully linear phase. When Dynamics moves a bell, shelf or Tilt, that movement works like Clean, so it stays fast.
 - Measured: bells stay within about 0.6 dB of the ideal analog curve, also near the top of the range at 44.1 kHz. Unwanted tones of the saturation stay about 78 dB or more under the sound.
 - Six dynamic bands use about 1 % of one processor core. Saturation in many bands costs more: 24 bands with everything on use about a third of one core.
 
 # Keys
 
-- A Auto gain, B Bypass, F Freeze, S Sniff, Delete removes the band, Ctrl Z undo, Ctrl Shift Z redo.
+- A Auto gain, B Bypass, F Freeze, S Sniff, P Peaks, Delete removes the band, Ctrl Z undo, Ctrl Shift Z redo.
 - Shift drag for fine steps, double click a knob for its default, Ctrl drag a dot for its dynamic range, Alt click a dot turns the band off.
 
 # Presets
