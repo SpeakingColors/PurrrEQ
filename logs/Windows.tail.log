@@ -16,8 +16,8 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (124.2s)
--- Generating done (0.2s)
+-- Configuring done (107.0s)
+-- Generating done (0.1s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
 
@@ -29,8 +29,8 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
 
   Checking File Globs
   1>Checking Build System
-  Generating PurrrEQ_artefacts/JuceLibraryCode/PurrrEQ_resources.rc
   Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
+  Generating PurrrEQ_artefacts/JuceLibraryCode/PurrrEQ_resources.rc
   Building VST3 manifest helper for PurrrEQ
   Building Custom Rule D:/a/PurrrEQ/PurrrEQ/CMakeLists.txt
   Building Custom Rule D:/a/PurrrEQ/PurrrEQ/CMakeLists.txt
@@ -42,7 +42,7 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (1.9s)
+  -- Configuring done (1.5s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/PurrrEQ/PurrrEQ/build/vst3_helpers/PurrrEQ
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
@@ -163,7 +163,6 @@ D:\a\PurrrEQ\PurrrEQ\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basic
   Building Custom Rule D:/a/PurrrEQ/PurrrEQ/CMakeLists.txt
   Building Custom Rule D:/a/PurrrEQ/PurrrEQ/CMakeLists.txt
   Building Custom Rule D:/a/PurrrEQ/PurrrEQ/CMakeLists.txt
-  window_test.cpp
   engine_test.cpp
   juce_audio_plugin_client_AAX.cpp
   juce_audio_plugin_client_AAX_utils.cpp
@@ -173,12 +172,13 @@ D:\a\PurrrEQ\PurrrEQ\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basic
   juce_audio_plugin_client_Unity.cpp
   juce_audio_plugin_client_VST2.cpp
   juce_audio_plugin_client_VST3.cpp
+  window_test.cpp
+  engine_test.vcxproj -> D:\a\PurrrEQ\PurrrEQ\build\Release\engine_test.exe
 D:\a\PurrrEQ\PurrrEQ\src\EqEngine.h(150,87): warning C4456: declaration of 'M' hides previous local declaration [D:\a\PurrrEQ\PurrrEQ\build\window_test.vcxproj]
   (compiling source file '../tests/window_test.cpp')
       D:\a\PurrrEQ\PurrrEQ\src\EqEngine.h(137,21):
       see declaration of 'M'
   
-  engine_test.vcxproj -> D:\a\PurrrEQ\PurrrEQ\build\Release\engine_test.exe
   PurrrEQ_Standalone.vcxproj -> D:\a\PurrrEQ\PurrrEQ\build\PurrrEQ_artefacts\Release\Standalone\PurrrEQ.exe
   window_test.vcxproj -> D:\a\PurrrEQ\PurrrEQ\build\window_test_artefacts\Release\window_test.exe
   wrote D:/a/PurrrEQ/PurrrEQ/build/parity.bin 35
