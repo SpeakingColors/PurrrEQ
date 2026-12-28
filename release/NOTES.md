@@ -1,5 +1,11 @@
 Free and open source equaliser with everything in one window: EQ, dynamics and saturation in every band (VST3 and standalone app).
 
+**New in 0.2.1**
+- Turbo now goes up to 30 ms, with 12 ms in the middle of the knob
+- New Turbo mode, Spread: widens mono sounds too and stays safe in mono. The original way is called Haas
+- New preset: Mono to Wide
+- Projects and presets sound as before. If you drew automation for Turbo, draw it again: the range is larger now
+
 **New in 0.2.0**
 - Eight types of EQ, chosen per dot: Clean, Linear (linear phase), Analog, Tube, Transformer, Butter for smooth highs, Passive and Digital
 - Dynamics now works on every shape: cuts slide, a notch opens and closes

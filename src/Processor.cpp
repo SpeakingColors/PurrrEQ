@@ -4,7 +4,7 @@ using juce::String;
 
 static juce::NormalisableRange<float> range(const par::Def& d)
 {
-    if (! d.log) return { d.min, d.max };
+    if (! d.log) { juce::NormalisableRange<float> r(d.min, d.max); if (d.mid > 0) r.setSkewForCentre(d.mid); return r; }
     return { d.min, d.max, [](float a, float b, float n) { return a * std::pow(b / a, n); }, [](float a, float b, float v) { return juce::jlimit(0.f, 1.f, std::log(v / a) / std::log(b / a)); }, [](float a, float b, float v) { return juce::jlimit(a, b, v); } };
 }
 static float typed(const String& t) { const auto s = t.trim().toLowerCase(); return s == "off" ? 0.f : s.getFloatValue() * (s.contains("k") ? 1000.f : 1.f); }
@@ -16,7 +16,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout EqProcessor::layout()
     for (int i = 0; i < eq::kBands; ++i)
     {
         const String t = "Band " + String(i + 1) + " "; auto g = std::make_unique<juce::AudioProcessorParameterGroup>("band" + String(i + 1), "Band " + String(i + 1), "|");
-        g->addChild(std::make_unique<B>(id(par::id(i, "used")), t + "in use", false)); g->addChild(std::make_unique<B>(id(par::id(i, "on")), t + "on", true)); g->addChild(std::make_unique<C>(id(par::id(i, "type")), t + "shape", par::shapes(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "slope")), t + "slope", par::slopes(), 1)); g->addChild(std::make_unique<C>(id(par::id(i, "ch")), t + "side", par::sides(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "dyn")), t + "dynamics", par::dyns(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "sat")), t + "colour", par::sats(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "md")), t + "EQ type", par::kinds(), 0));
+        g->addChild(std::make_unique<B>(id(par::id(i, "used")), t + "in use", false)); g->addChild(std::make_unique<B>(id(par::id(i, "on")), t + "on", true)); g->addChild(std::make_unique<C>(id(par::id(i, "type")), t + "shape", par::shapes(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "slope")), t + "slope", par::slopes(), 1)); g->addChild(std::make_unique<C>(id(par::id(i, "ch")), t + "side", par::sides(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "dyn")), t + "dynamics", par::dyns(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "sat")), t + "colour", par::sats(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "md")), t + "EQ type", par::kinds(), 0)); g->addChild(std::make_unique<C>(id(par::id(i, "tm")), t + "Turbo mode", par::turbos(), 0));
         for (auto& d : par::band()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
     }
     return l;
@@ -30,7 +30,7 @@ static std::vector<kit::Presets::P> factory()
     struct N { int type; float f; std::map<String, float> v; }; enum { Bell, Lo, Hi, LC, HC, Notch, Pass, Tilt };
     auto p = [](const char* name, std::vector<N> bands)
     {
-        kit::Presets::P x; x.name = name; x.v["scale"] = 100; x.v["out"] = x.v["in"] = 0; for (int i = 0; i < eq::kBands; ++i) { const bool u = i < (int) bands.size(); x.v[par::id(i, "used")] = u ? 1.f : 0.f; if (! u) continue; const auto& n = bands[(size_t) i]; auto& v = x.v; for (auto& d : par::band()) v[par::id(i, d.id)] = d.def; for (auto* w : { "slope", "ch", "dyn", "sat", "md" }) v[par::id(i, w)] = 0; v[par::id(i, "on")] = 1; v[par::id(i, "slope")] = 1; v[par::id(i, "type")] = (float) n.type; v[par::id(i, "f")] = n.f; for (auto& [k, y] : n.v) v["b" + String(i + 1) + k] = k == "slope" ? (float) par::slopeIndex((int) y) : y; } return x;
+        kit::Presets::P x; x.name = name; x.v["scale"] = 100; x.v["out"] = x.v["in"] = 0; for (int i = 0; i < eq::kBands; ++i) { const bool u = i < (int) bands.size(); x.v[par::id(i, "used")] = u ? 1.f : 0.f; if (! u) continue; const auto& n = bands[(size_t) i]; auto& v = x.v; for (auto& d : par::band()) v[par::id(i, d.id)] = d.def; for (auto* w : { "slope", "ch", "dyn", "sat", "md", "tm" }) v[par::id(i, w)] = 0; v[par::id(i, "on")] = 1; v[par::id(i, "slope")] = 1; v[par::id(i, "type")] = (float) n.type; v[par::id(i, "f")] = n.f; for (auto& [k, y] : n.v) v["b" + String(i + 1) + k] = k == "slope" ? (float) par::slopeIndex((int) y) : y; } return x;
     };
     return { p("Flat", {}), p("Clean Low End", { { LC, 30, { { "slope", 24 } } }, { Bell, 250, { { "g", -3 }, { "q", 1.2f } } } }),
              p("Vocal Shine", { { LC, 90, { { "slope", 18 } } }, { Bell, 300, { { "g", -2.5f }, { "q", 1.1f } } }, { Bell, 3000, { { "g", 2 }, { "q", .9f } } }, { Bell, 7200, { { "q", 2.2f }, { "dyn", 1 }, { "thr", -34 }, { "range", -8 }, { "ratio", 4 }, { "atk", 1 }, { "rel", 60 } } }, { Hi, 11000, { { "g", 3 }, { "slope", 6 } } } }),
@@ -46,7 +46,7 @@ static std::vector<kit::Presets::P> factory()
              p("Three Flavours", { { LC, 32, { { "slope", 24 }, { "md", 1 } } }, { Bell, 250, { { "g", -2.5f }, { "q", 1.1f }, { "md", 2 } } }, { Bell, 1400, { { "g", 2 }, { "q", .8f }, { "md", 3 } } }, { Hi, 9000, { { "g", 3 }, { "slope", 6 }, { "md", 5 } } } }),
              p("Tube Colour", { { Bell, 180, { { "q", .6f }, { "md", 3 } } }, { Bell, 1200, { { "q", .6f }, { "md", 3 } } }, { Hi, 7000, { { "slope", 6 }, { "md", 5 } } } }), p("Butter Top", { { Hi, 8000, { { "g", 4 }, { "slope", 6 }, { "md", 5 } } }, { Bell, 3200, { { "g", -1.5f }, { "md", 5 } } } }),
              p("Passive Lift", { { Lo, 70, { { "g", 4 }, { "md", 6 } } }, { Hi, 10000, { { "g", 3.5f }, { "slope", 6 }, { "md", 6 } } } }), p("Linear Master", { { LC, 24, { { "slope", 24 }, { "md", 1 } } }, { Bell, 300, { { "g", -1 }, { "q", .7f }, { "md", 1 } } }, { Hi, 11000, { { "g", 1.2f }, { "slope", 6 }, { "md", 1 } } } }),
-             p("Wide Lead", { { LC, 150, { { "slope", 12 } } }, { Bell, 700, { { "g", -1 }, { "q", .8f } } }, { Hi, 2500, { { "g", 1.5f }, { "slope", 6 }, { "width", 135 }, { "turbo", 7 } } } }) };
+             p("Mono to Wide", { { Bell, 900, { { "q", .5f }, { "turbo", 12 }, { "tm", 1 } } }, { Hi, 4000, { { "g", 1 }, { "slope", 6 }, { "turbo", 18 }, { "tm", 1 } } } }), p("Wide Lead", { { LC, 150, { { "slope", 12 } } }, { Bell, 700, { { "g", -1 }, { "q", .8f } } }, { Hi, 2500, { { "g", 1.5f }, { "slope", 6 }, { "width", 135 }, { "turbo", 7 } } } }) };
 }
 EqProcessor::EqProcessor() : AudioProcessor(BusesProperties().withInput("Input", juce::AudioChannelSet::stereo(), true).withOutput("Output", juce::AudioChannelSet::stereo(), true)), apvts(*this, nullptr, "PurrrEQ", layout()), presets(apvts, "PurrrEQ", keys(), factory())
 {
@@ -58,7 +58,7 @@ bool EqProcessor::isBusesLayoutSupported(const BusesLayout& l) const { const aut
 eq::Params EqProcessor::params() const
 {
     size_t i = 0; auto v = [&] { return (double) raw[i++]->load(std::memory_order_relaxed); }; auto n = [&] { return juce::roundToInt(v()); }; eq::Params p; p.in = v(); p.scale = v(); p.out = v(); p.autoGain = v() > .5; p.bypass = v() > .5; p.solo = solo.load(std::memory_order_relaxed);
-    for (auto& b : p.b) { b.used = v() > .5; b.on = v() > .5; b.type = n(); b.slope = par::kSlopes[juce::jlimit(0, 7, n())]; b.ch = n(); b.dyn = n(); b.sat = n(); b.md = n(); for (double* q : { &b.f, &b.g, &b.q, &b.thr, &b.range, &b.ratio, &b.atk, &b.rel, &b.drive, &b.mix, &b.width, &b.turbo }) *q = v(); } return p;
+    for (auto& b : p.b) { b.used = v() > .5; b.on = v() > .5; b.type = n(); b.slope = par::kSlopes[juce::jlimit(0, 7, n())]; b.ch = n(); b.dyn = n(); b.sat = n(); b.md = n(); b.tm = v() > .5; for (double* q : { &b.f, &b.g, &b.q, &b.thr, &b.range, &b.ratio, &b.atk, &b.rel, &b.drive, &b.mix, &b.width, &b.turbo }) *q = v(); } return p;
 }
 void EqProcessor::prepareToPlay(double sr, int block) { rate = sr > 0 ? sr : 48000; spare.assign((size_t) juce::jmax(512, block), 0); const auto p = params(); engine.prepare(rate.load(), p); setLatencySamples(p.linear() ? eq::LinFir::kDelay : 0); }
 void EqProcessor::run(juce::AudioBuffer<float>& b, bool byp)

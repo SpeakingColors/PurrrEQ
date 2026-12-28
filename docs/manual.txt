@@ -35,7 +35,7 @@ For example: a Linear low cut, Tube in the mids and Butter on the highs. The pre
 
 # Stereo
 
-- Width: 0 makes this range mono, 100 leaves it as it was, 200 is extra wide. Turbo: the right side of this range comes up to 12 ms later, so it opens up very wide.
+- Width: 0 makes this range mono, 100 leaves it as it was, 200 is extra wide. Turbo opens this range up very wide, up to 30 ms, in one of two ways. Haas: the right side comes later. It thins out in mono, so watch the mono check. Spread: a smeared copy goes to the sides only, so it widens mono sounds too, and in mono you hear exactly the sound without it. Above about 12 ms short hits can start to sound double.
 - Both work on bells and shelves. The mono check shows whether the sound gets thinner in mono: right is safe.
 
 # Dynamics
