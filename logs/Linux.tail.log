@@ -1,36 +1,4 @@
-  134 | void Display::mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) { const int i = hit(e.position); if (i < 0 || drag >= 0 || w.deltaY == 0) return; if (i != sel && onSelect) onSelect(i); put(i, "q", jlimit(.1, 40., feed.p.params().b[(size_t) i].q * std::pow(e.mods.isShiftDown() ? 1.03 : 1.12, w.deltaY > 0 ? 1 : -1))); for (auto& id : held) feed.p.apvts.getParameter(id)->endChangeGesture(); held.clear(); }
-      |                                                                                                                                                      ~~~~~~~~~^~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp: In member function ‘void EqBody::put(const juce::String&, float)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:35:118: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   35 | void EqBody::put(const String& id, float v) { auto& a = q(id); const float to = a.convertTo0to1(v); if (a.getValue() == to) return; a.beginChangeGesture(); a.setValueNotifyingHost(to); a.endChangeGesture(); }
-      |                                                                                                         ~~~~~~~~~~~~~^~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp: In member function ‘void EqBody::select(int)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:38:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   38 |     if (i == sel && ! bandParts.isEmpty()) return; sel = disp->sel = dynV->sel = satV->sel = i; if (p.solo >= 0) p.solo = i; const int s = juce::jmax(0, i); kn.clear(); bandParts.clear(); auto add = [this](auto* c, int x, int y, int w, int h) { bandParts.add(c); addAndMakeVisible(c); c->setBounds(x, y, w, h); return c; }; auto id = [&](const char* w) -> juce::RangedAudioParameter& { return q(par::id(s, w)); };
-      |     ^~
-/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:38:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   38 |     if (i == sel && ! bandParts.isEmpty()) return; sel = disp->sel = dynV->sel = satV->sel = i; if (p.solo >= 0) p.solo = i; const int s = juce::jmax(0, i); kn.clear(); bandParts.clear(); auto add = [this](auto* c, int x, int y, int w, int h) { bandParts.add(c); addAndMakeVisible(c); c->setBounds(x, y, w, h); return c; }; auto id = [&](const char* w) -> juce::RangedAudioParameter& { return q(par::id(s, w)); };
-      |                                                    ^~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:42:221: warning: declaration of ‘at’ shadows a member of ‘EqBody’ [-Wshadow]
-   42 |     onB = add(new kit::Toggle(ui, id("on"), "On", "This band on or off. Alt click a dot does the same."), 398, 522, 32, 22); onB->h = 13; onB->hue = hue::good; onB->setTitle("Band on"); const std::pair<const char*, int> at[] { { "f", 273 }, { "g", 340 }, { "q", 407 }, { "thr", 502 }, { "range", 554 }, { "ratio", 606 }, { "atk", 658 }, { "rel", 710 }, { "drive", 793 }, { "mix", 865 }, { "width", 964 }, { "turbo", 1022 } }; for (auto& [k, x] : at) { const bool tight = x > 500 && x < 780, wide = x > 960; kn[k] = add(new EqKnob(ui, id(k), par::of(k), tight, s), x, wide ? 622 : 569, tight ? 53 : wide ? 56 : 64, 92); }
-      |                                                                                                                                                                                                                             ^~
-/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:69:51: note: shadowed declaration is here
-   69 |     std::vector<Shot> past; Shot seen, other; int at = -1, still = 0; bool hasOther = false, side = false; void showTravel() { undoB.setEnabled(at > 0); redoB.setEnabled(at < (int) past.size() - 1); undoB.repaint(); redoB.repaint(); }
-      |                                                   ^~
-/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:43:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   43 |     for (int c = getNumChildComponents(); --c >= 0;) if (auto* m = dynamic_cast<kit::Menu*>(getChildComponent(c))) { m->toFront(false); break; } bubbles.toFront(false); sig = {}; disp->repaint();
-      |     ^~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:43:146: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   43 |     for (int c = getNumChildComponents(); --c >= 0;) if (auto* m = dynamic_cast<kit::Menu*>(getChildComponent(c))) { m->toFront(false); break; } bubbles.toFront(false); sig = {}; disp->repaint();
-      |                                                                                                                                                  ^~~~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/Views.h: In member function ‘void Strength::to(float)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/Views.h:111:160: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  111 |     float value = 100; std::function<void(float from, float to)> onChange; void to(float v) { v = (float) juce::roundToInt(juce::jlimit(0.f, 200.f, v)); if (v == value) return; const float o = value; value = v; repaint(); if (onChange) onChange(o, v); }
-      |                                                                                                                                                              ~~^~~~~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/Views.h: In member function ‘virtual void Strength::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/Views.h:112:346: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  112 |     void mouseDown(const juce::MouseEvent& e) override { mouseDrag(e); } void mouseDrag(const juce::MouseEvent& e) override { to(e.position.x / (float) getWidth() * 200); } void mouseDoubleClick(const juce::MouseEvent&) override { to(100); } void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) to(value + (w.deltaY > 0 ? 5.f : -5.f)); }
-      |                                                                                                                                                                                                                                                                                                                                                 ~~~~~~~~~^~~~
+      |                                                                                                          ^~~~~
 /home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp: In static member function ‘static juce::AudioProcessorValueTreeState::ParameterLayout EqProcessor::layout()’:
 /home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp:15:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
    15 |     for (auto& d : par::global()) l.add(num(d.id, d.name, d)); l.add(std::make_unique<B>(id("auto"), "Auto gain", false)); l.add(std::make_unique<B>(id("bypass"), "Bypass", false));
@@ -44,6 +12,37 @@
 /home/runner/work/PurrrEQ/PurrrEQ/src/Processor.cpp:20:88: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
    20 |         for (auto& d : par::band()) g->addChild(num(par::id(i, d.id), t + d.name, d)); l.add(std::move(g));
       |                                                                                        ^
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.h: In member function ‘void Strength::to(float)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.h:111:160: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  111 |     float value = 100; std::function<void(float from, float to)> onChange; void to(float v) { v = (float) juce::roundToInt(juce::jlimit(0.f, 200.f, v)); if (v == value) return; const float o = value; value = v; repaint(); if (onChange) onChange(o, v); }
+      |                                                                                                                                                              ~~^~~~~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.h: In member function ‘virtual void Strength::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Views.h:112:346: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  112 |     void mouseDown(const juce::MouseEvent& e) override { mouseDrag(e); } void mouseDrag(const juce::MouseEvent& e) override { to(e.position.x / (float) getWidth() * 200); } void mouseDoubleClick(const juce::MouseEvent&) override { to(100); } void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) to(value + (w.deltaY > 0 ? 5.f : -5.f)); }
+      |                                                                                                                                                                                                                                                                                                                                                 ~~~~~~~~~^~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp: In member function ‘void EqBody::put(const juce::String&, float)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:35:118: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   35 | void EqBody::put(const String& id, float v) { auto& a = q(id); const float to = a.convertTo0to1(v); if (a.getValue() == to) return; a.beginChangeGesture(); a.setValueNotifyingHost(to); a.endChangeGesture(); }
+      |                                                                                                         ~~~~~~~~~~~~~^~~~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp: In member function ‘void EqBody::select(int)’:
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:38:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   38 |     if (i == sel && ! bandParts.isEmpty()) return; sel = disp->sel = dynV->sel = satV->sel = i; if (p.solo >= 0) p.solo = i; const int s = juce::jmax(0, i); kn.clear(); bandParts.clear(); auto add = [this](auto* c, int x, int y, int w, int h) { bandParts.add(c); addAndMakeVisible(c); c->setBounds(x, y, w, h); return c; }; auto id = [&](const char* w) -> juce::RangedAudioParameter& { return q(par::id(s, w)); };
+      |     ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:38:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   38 |     if (i == sel && ! bandParts.isEmpty()) return; sel = disp->sel = dynV->sel = satV->sel = i; if (p.solo >= 0) p.solo = i; const int s = juce::jmax(0, i); kn.clear(); bandParts.clear(); auto add = [this](auto* c, int x, int y, int w, int h) { bandParts.add(c); addAndMakeVisible(c); c->setBounds(x, y, w, h); return c; }; auto id = [&](const char* w) -> juce::RangedAudioParameter& { return q(par::id(s, w)); };
+      |                                                    ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:43:221: warning: declaration of ‘at’ shadows a member of ‘EqBody’ [-Wshadow]
+   43 |     onB = add(new kit::Toggle(ui, id("on"), "On", "This band on or off. Alt click a dot does the same."), 398, 522, 32, 22); onB->h = 13; onB->hue = hue::good; onB->setTitle("Band on"); const std::pair<const char*, int> at[] { { "f", 273 }, { "g", 340 }, { "q", 407 }, { "thr", 502 }, { "range", 554 }, { "ratio", 606 }, { "atk", 658 }, { "rel", 710 }, { "drive", 793 }, { "mix", 865 }, { "width", 964 }, { "turbo", 1022 } }; for (auto& [k, x] : at) { const bool tight = x > 500 && x < 780, wide = x > 960; kn[k] = add(new EqKnob(ui, id(k), par::of(k), tight, s), x, 569, tight ? 53 : wide ? 56 : 64, 92); }
+      |                                                                                                                                                                                                                             ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/kit/Shell.h:69:51: note: shadowed declaration is here
+   69 |     std::vector<Shot> past; Shot seen, other; int at = -1, still = 0; bool hasOther = false, side = false; void showTravel() { undoB.setEnabled(at > 0); redoB.setEnabled(at < (int) past.size() - 1); undoB.repaint(); redoB.repaint(); }
+      |                                                   ^~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:44:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   44 |     for (int c = getNumChildComponents(); --c >= 0;) if (auto* m = dynamic_cast<kit::Menu*>(getChildComponent(c))) { m->toFront(false); break; } bubbles.toFront(false); sig = {}; disp->repaint();
+      |     ^~~
+/home/runner/work/PurrrEQ/PurrrEQ/src/Editor.cpp:44:146: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   44 |     for (int c = getNumChildComponents(); --c >= 0;) if (auto* m = dynamic_cast<kit::Menu*>(getChildComponent(c))) { m->toFront(false); break; } bubbles.toFront(false); sig = {}; disp->repaint();
+      |                                                                                                                                                  ^~~~~~~
 [ 42%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
 [ 43%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
 In file included from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:108,
@@ -78,23 +77,23 @@ In file included from /home/runner/work/PurrrEQ/PurrrEQ/build/_deps/juce-src/mod
 [ 70%] Building CXX object CMakeFiles/PurrrEQ.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
 [ 71%] Linking CXX static library PurrrEQ_artefacts/Release/libPurrrEQ_SharedCode.a
 [ 71%] Built target PurrrEQ
-[ 73%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 76%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
-[ 76%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
-[ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+[ 73%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+[ 74%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 77%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 77%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
 <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
 <command-line>: note: this is the location of the previous definition
-[ 78%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 80%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 78%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 80%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
 [ 81%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
 [ 83%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 84%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 85%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 87%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 88%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
-[ 90%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 91%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 92%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 84%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 85%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 87%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 88%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 90%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 91%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 92%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
 [ 94%] Building CXX object CMakeFiles/PurrrEQ_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
 [ 95%] Building CXX object CMakeFiles/PurrrEQ_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
 In file included from /home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:11,
@@ -109,53 +108,53 @@ In file included from /home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:11,
    39 |             if (wanted && busy < 0 && xf >= 1) begin(); if (busy >= 0 && step()) take(); if (now < 0) continue; std::array<double, F> a, b, c, d; conv(sets[now], a.data(), b.data()); const bool two = xf < 1; if (two) conv(sets[old], c.data(), d.data());
       |                                                         ^~
 /home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h: In function ‘eq::Secs eq::moved(int, double, double, int, bool, double, double, double, int)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:58:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   58 |     if (type == notch && dyn) return sections(bell, f, q, slope, -std::abs(dg), sr); if (dg == 0) return sections(type, f, q, slope, g, sr, md); if (type == lowCut || type == highCut) return sections(type, std::clamp(f * std::pow(2., (type == lowCut ? -dg : dg) / slope), 10., 22000.), q, slope, g, sr, md);
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:65:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   65 |     if (type == notch && dyn) return sections(bell, f, q, slope, -std::abs(dg), sr); if (dg == 0) return sections(type, f, q, slope, g, sr, md); if (type == lowCut || type == highCut) return sections(type, std::clamp(f * std::pow(2., (type == lowCut ? -dg : dg) / slope), 10., 22000.), q, slope, g, sr, md);
       |     ^~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:58:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   58 |     if (type == notch && dyn) return sections(bell, f, q, slope, -std::abs(dg), sr); if (dg == 0) return sections(type, f, q, slope, g, sr, md); if (type == lowCut || type == highCut) return sections(type, std::clamp(f * std::pow(2., (type == lowCut ? -dg : dg) / slope), 10., 22000.), q, slope, g, sr, md);
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:65:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   65 |     if (type == notch && dyn) return sections(bell, f, q, slope, -std::abs(dg), sr); if (dg == 0) return sections(type, f, q, slope, g, sr, md); if (type == lowCut || type == highCut) return sections(type, std::clamp(f * std::pow(2., (type == lowCut ? -dg : dg) / slope), 10., 22000.), q, slope, g, sr, md);
       |                                                                                      ^~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:58:93: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   58 |     if (type == notch && dyn) return sections(bell, f, q, slope, -std::abs(dg), sr); if (dg == 0) return sections(type, f, q, slope, g, sr, md); if (type == lowCut || type == highCut) return sections(type, std::clamp(f * std::pow(2., (type == lowCut ? -dg : dg) / slope), 10., 22000.), q, slope, g, sr, md);
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:65:93: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   65 |     if (type == notch && dyn) return sections(bell, f, q, slope, -std::abs(dg), sr); if (dg == 0) return sections(type, f, q, slope, g, sr, md); if (type == lowCut || type == highCut) return sections(type, std::clamp(f * std::pow(2., (type == lowCut ? -dg : dg) / slope), 10., 22000.), q, slope, g, sr, md);
       |                                                                                          ~~~^~~~
 /home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h: In member function ‘void eq::Engine::linear(int)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:126:52: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  126 |         const bool on = p.linear(); if (! on && lx == 0) { if (firOn) stopFir(); return; } firOn = true; if (on) ask(); Buf o; phaseFir.process(x[0].data(), x[1].data(), m, o[0].data(), o[1].data()); if (phaseFir.ready()) age = std::min(age + m, 1 << 24); const double w0 = lx, to = on && age > LinFir::kDelay + 256 ? 1 : 0; lx += (to > lx ? 1 : to < lx ? -1 : 0) * std::min(std::abs(to - lx), m / sr / .03); double* s[4] { dry[0].data(), dry[1].data(), mid[0].data(), mid[1].data() };
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:133:52: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  133 |         const bool on = p.linear(); if (! on && lx == 0) { if (firOn) stopFir(); return; } firOn = true; if (on) ask(); Buf o; phaseFir.process(x[0].data(), x[1].data(), m, o[0].data(), o[1].data()); if (phaseFir.ready()) age = std::min(age + m, 1 << 24); const double w0 = lx, to = on && age > LinFir::kDelay + 256 ? 1 : 0; lx += (to > lx ? 1 : to < lx ? -1 : 0) * std::min(std::abs(to - lx), m / sr / .03); double* s[4] { dry[0].data(), dry[1].data(), mid[0].data(), mid[1].data() };
       |                                                 ~~~^~~~
 /home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h: In member function ‘void eq::Engine::listen(int)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:131:227: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  131 |         const bool on = p.solo >= 0 && p.solo < kBands && p.b[(size_t) p.solo].used; if (on) sl = p.b[(size_t) p.solo]; const double w0 = so; so += ((on ? 1 : 0) - so) * glide(m, .005); if (! on && so < 1e-4) { so = 0; if (w0 == 0) return; } const double gl = glide(m, .012); if (w0 < 1e-3) { lf = sl.f; lq = sl.q; lz = {}; } else { lf *= std::pow(sl.f / lf, gl); lq *= std::pow(sl.q / lq, gl); }
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:138:227: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  138 |         const bool on = p.solo >= 0 && p.solo < kBands && p.b[(size_t) p.solo].used; if (on) sl = p.b[(size_t) p.solo]; const double w0 = so; so += ((on ? 1 : 0) - so) * glide(m, .005); if (! on && so < 1e-4) { so = 0; if (w0 == 0) return; } const double gl = glide(m, .012); if (w0 < 1e-3) { lf = sl.f; lq = sl.q; lz = {}; } else { lf *= std::pow(sl.f / lf, gl); lq *= std::pow(sl.q / lq, gl); }
       |                                                                                                                                                                                                                                ~~~^~~~
 /home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h: In member function ‘void eq::Engine::band(State&, const eq::Band&, int, int)’:
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:141:30: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  141 |         if (need) { if (s.df != s.f || s.dq != s.q || s.dt != a.type) { s.df = s.f; s.dq = s.q; s.dt = a.type; static constexpr int by[] { 0, 1, 2, 1, 2, 5, 6, 2 }; s.dc = detK(by[a.type], s.f, s.q, sr); } double e = 0; for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) { const double y = run(s.dc, x[(size_t) c][(size_t) i], s.zs[(size_t) c * 2], s.zs[(size_t) c * 2 + 1]); D[(size_t) c][(size_t) i] = y; e += y * y; } e /= m * (to - from); s.now = e; const double t = (e > s.env ? b.atk : b.rel) / 1000; s.env += (e - s.env) * glide(m, std::max(.0005, t)); s.lvl = 10 * std::log10(2 * s.env + 1e-12); s.heard = true; }
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:148:30: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  148 |         if (need) { if (s.df != s.f || s.dq != s.q || s.dt != a.type) { s.df = s.f; s.dq = s.q; s.dt = a.type; static constexpr int by[] { 0, 1, 2, 1, 2, 5, 6, 2 }; s.dc = detK(by[a.type], s.f, s.q, sr); } double e = 0; for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) { const double y = run(s.dc, x[(size_t) c][(size_t) i], s.zs[(size_t) c * 2], s.zs[(size_t) c * 2 + 1]); D[(size_t) c][(size_t) i] = y; e += y * y; } e /= m * (to - from); s.now = e; const double t = (e > s.env ? b.atk : b.rel) / 1000; s.env += (e - s.env) * glide(m, std::max(.0005, t)); s.lvl = 10 * std::log10(2 * s.env + 1e-12); s.heard = true; }
       |                         ~~~~~^~~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:141:45: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  141 |         if (need) { if (s.df != s.f || s.dq != s.q || s.dt != a.type) { s.df = s.f; s.dq = s.q; s.dt = a.type; static constexpr int by[] { 0, 1, 2, 1, 2, 5, 6, 2 }; s.dc = detK(by[a.type], s.f, s.q, sr); } double e = 0; for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) { const double y = run(s.dc, x[(size_t) c][(size_t) i], s.zs[(size_t) c * 2], s.zs[(size_t) c * 2 + 1]); D[(size_t) c][(size_t) i] = y; e += y * y; } e /= m * (to - from); s.now = e; const double t = (e > s.env ? b.atk : b.rel) / 1000; s.env += (e - s.env) * glide(m, std::max(.0005, t)); s.lvl = 10 * std::log10(2 * s.env + 1e-12); s.heard = true; }
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:148:45: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  148 |         if (need) { if (s.df != s.f || s.dq != s.q || s.dt != a.type) { s.df = s.f; s.dq = s.q; s.dt = a.type; static constexpr int by[] { 0, 1, 2, 1, 2, 5, 6, 2 }; s.dc = detK(by[a.type], s.f, s.q, sr); } double e = 0; for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) { const double y = run(s.dc, x[(size_t) c][(size_t) i], s.zs[(size_t) c * 2], s.zs[(size_t) c * 2 + 1]); D[(size_t) c][(size_t) i] = y; e += y * y; } e /= m * (to - from); s.now = e; const double t = (e > s.env ? b.atk : b.rel) / 1000; s.env += (e - s.env) * glide(m, std::max(.0005, t)); s.lvl = 10 * std::log10(2 * s.env + 1e-12); s.heard = true; }
       |                                        ~~~~~^~~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:144:31: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  144 |         if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != s.g || s.kd != dg)      // linear dots: the resting curve lives in the long filter, only the movement is made here. Cuts move inside the long filter
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:151:31: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  151 |         if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != s.g || s.kd != dg)      // linear dots: the resting curve lives in the long filter, only the movement is made here. Cuts move inside the long filter
       |                          ~~~~~^~~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:144:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  144 |         if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != s.g || s.kd != dg)      // linear dots: the resting curve lives in the long filter, only the movement is made here. Cuts move inside the long filter
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:151:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  151 |         if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != s.g || s.kd != dg)      // linear dots: the resting curve lives in the long filter, only the movement is made here. Cuts move inside the long filter
       |                                         ~~~~~^~~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:144:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  144 |         if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != s.g || s.kd != dg)      // linear dots: the resting curve lives in the long filter, only the movement is made here. Cuts move inside the long filter
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:151:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  151 |         if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != s.g || s.kd != dg)      // linear dots: the resting curve lives in the long filter, only the movement is made here. Cuts move inside the long filter
       |                                                        ~~~~~^~~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:144:76: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  144 |         if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != s.g || s.kd != dg)      // linear dots: the resting curve lives in the long filter, only the movement is made here. Cuts move inside the long filter
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:151:76: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  151 |         if (! s.keyed || s.kf != s.f || s.kq != s.q || s.kg != s.g || s.kd != dg)      // linear dots: the resting curve lives in the long filter, only the movement is made here. Cuts move inside the long filter
       |                                                                       ~~~~~^~~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:148:200: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  148 |         const double w = s.wet; const bool doSat = sat && need && w > .001; if (doSat) { satur(s, from, to, m); const double c1 = std::pow(10., dg / 20), c0 = s.cg < 0 ? c1 : s.cg; s.cg = c1; if (c0 != 1 || c1 != 1) for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) S[(size_t) c][(size_t) i] *= c0 + (c1 - c0) * (i + 1) / m; } else s.cg = -1;      // the colour gets quieter together with its range
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:155:200: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  155 |         const double w = s.wet; const bool doSat = sat && need && w > .001; if (doSat) { satur(s, from, to, m); const double c1 = std::pow(10., dg / 20), c0 = s.cg < 0 ? c1 : s.cg; s.cg = c1; if (c0 != 1 || c1 != 1) for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) S[(size_t) c][(size_t) i] *= c0 + (c1 - c0) * (i + 1) / m; } else s.cg = -1;      // the colour gets quieter together with its range
       |                                                                                                                                                                                                     ~~~^~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:148:211: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  148 |         const double w = s.wet; const bool doSat = sat && need && w > .001; if (doSat) { satur(s, from, to, m); const double c1 = std::pow(10., dg / 20), c0 = s.cg < 0 ? c1 : s.cg; s.cg = c1; if (c0 != 1 || c1 != 1) for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) S[(size_t) c][(size_t) i] *= c0 + (c1 - c0) * (i + 1) / m; } else s.cg = -1;      // the colour gets quieter together with its range
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:155:211: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  155 |         const double w = s.wet; const bool doSat = sat && need && w > .001; if (doSat) { satur(s, from, to, m); const double c1 = std::pow(10., dg / 20), c0 = s.cg < 0 ? c1 : s.cg; s.cg = c1; if (c0 != 1 || c1 != 1) for (int c = from; c < to; ++c) for (int i = 0; i < m; ++i) S[(size_t) c][(size_t) i] *= c0 + (c1 - c0) * (i + 1) / m; } else s.cg = -1;      // the colour gets quieter together with its range
       |                                                                                                                                                                                                                ~~~^~~~
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:150:87: warning: declaration of ‘M’ shadows a previous local [-Wshadow]
-  150 |         if (ms) for (int i = 0; i < m; ++i) { const auto k = (size_t) i; const double M = x[0][k], q = x[1][k]; x[0][k] = M + q; x[1][k] = M - q; }
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:157:87: warning: declaration of ‘M’ shadows a previous local [-Wshadow]
+  157 |         if (ms) for (int i = 0; i < m; ++i) { const auto k = (size_t) i; const double M = x[0][k], q = x[1][k]; x[0][k] = M + q; x[1][k] = M - q; }
       |                                                                                       ^
-/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:137:21: note: shadowed declaration is here
-  137 |         const auto& M = kModels[std::clamp(b.md, 0, kModelCount - 1)]; const bool tone = M.colour >= 0; const int bsat = b.drive > 0 && hasDyn(b.type) ? b.sat : tone ? M.colour : b.sat; const Kind now { b.type, b.slope, b.ch, bsat, b.md, b.type == notch && b.dyn > 0 }; if (! s.started) { s.a = now; s.started = true; } if (! (b.drive > 0) && ! tone && ! (s.dr > .05)) s.a.sat = bsat; bool same = s.a == now;      // a new shape, kind, slope or side: fade out, switch, fade in, so nothing clicks
+/home/runner/work/PurrrEQ/PurrrEQ/src/EqEngine.h:144:21: note: shadowed declaration is here
+  144 |         const auto& M = kModels[std::clamp(b.md, 0, kModelCount - 1)]; const bool tone = M.colour >= 0; const int bsat = b.drive > 0 && hasDyn(b.type) ? b.sat : tone ? M.colour : b.sat; const Kind now { b.type, b.slope, b.ch, bsat, b.md, b.type == notch && b.dyn > 0 }; if (! s.started) { s.a = now; s.started = true; } if (! (b.drive > 0) && ! tone && ! (s.dr > .05)) s.a.sat = bsat; bool same = s.a == now;      // a new shape, kind, slope or side: fade out, switch, fade in, so nothing clicks
       |                     ^
 In file included from /home/runner/work/PurrrEQ/PurrrEQ/src/Processor.h:4:
 /home/runner/work/PurrrEQ/PurrrEQ/src/kit/Kit.h: In member function ‘juce::Font kit::Btn::softFont() const’:
@@ -342,8 +341,8 @@ ok:   button Band pass
 ok:   shape Band pass
 ok:   button Sniff
 ok:   Sniff finds 3 ranges, first at 442 Hz, 1308 Hz
-ok:   the cut moves: -3.1 dB, threshold -30.0
-ok:   Strength 200 doubles the cuts: -3.1 to -6.2
+ok:   the cut moves: -3.0 dB, threshold -30.0
+ok:   Strength 200 doubles the cuts: -3.0 to -6.0
 ok:   and back
 ok:   button Undo
 ok:   undo takes the suggestions away
@@ -387,14 +386,15 @@ ok:   preset Tube Colour
 ok:   preset Butter Top
 ok:   preset Passive Lift
 ok:   preset Linear Master
+ok:   preset Mono to Wide
 ok:   preset Wide Lead
 ok:   a change shows as changed
 ok:   own preset saved
 ok:   a saved project comes back the same
 ok:   a preset from an older version resets the knobs it does not know
 ok:   import takes good text and refuses bad
-info: the display takes 4.811 ms
-info: the maths for it 0.33935 ms
-info: one full picture takes 24.3105 ms
+info: the display takes 6.1915 ms
+info: the maths for it 0.4552 ms
+info: one full picture takes 32.3921 ms
 ok:   closing the window ends Solo
 all passed
